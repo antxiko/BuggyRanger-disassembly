@@ -1,0 +1,57 @@
+# Generado por tools/anota.py a partir de src/*.mano. No se edita.
+B 0x8800 ===== UNA PANTALLA DE SPECTRUM =====
+B 0x8800 Los dos ficheros scr1 son el mismo programa con dos pantallas distintas: la primera es el dibujo de carga y la segunda, el salpicadero del coche,
+B 0x8800 que ya no se borra: el juego solo pinta encima. Cada una va como en la memoria de un Spectrum, 6.144 bytes de puntos en su orden y 768
+B 0x8800 colores; el programa la lleva a 0x4000, que es donde la tiene un Spectrum, y de ahi a la VRAM del MSX.
+L 0x8800 ensena
+L 0x8831 a_la_vram Lleva BC bytes de HL a la VRAM; DE, su direccion de Spectrum
+L 0x8852 casilla Los ocho bytes de una casilla
+L 0x8855 linea
+L 0x886d casilla_fin
+L 0x886f colores Los colores: cada byte del Spectrum son ocho del MSX
+L 0x8880 un_color
+L 0x889e ocho_veces
+D 0x88ac 0x88b4 tintas Los ocho colores del Spectrum como tinta del MSX
+D 0x88b4 0x88bc papeles Los mismos, como papel
+D 0x88bc 0x8900 resto Lo que habia en la memoria al grabar: el final de otro programa. Nadie lo ejecuta
+D 0x8900 0xa100 puntos_pantalla La pantalla: 6.144 bytes en el orden del Spectrum
+F 0x8900 32
+D 0xa100 0xa400 colores_pantalla Sus colores: 24 filas de 32
+F 0xa100 32
+D 0xa400 0xa402 sobran_dos Dos bytes que no se copian
+C 0x8801 RAM en las cuatro paginas
+C 0x8806 la pantalla, detras de este programa
+C 0x8809 donde la tiene un Spectrum
+C 0x880c 6.912 bytes
+C 0x8811 los puntos
+C 0x8817 6.144
+C 0x881a a la VRAM
+C 0x881d los colores
+C 0x8823 768
+C 0x8826 a la VRAM
+C 0x882b las paginas 0 y 1, otra vez con las ROM
+C 0x8838 los colores van aparte
+C 0x883e desde 0x5800
+C 0x8840 el tercio de la pantalla
+C 0x8842 la fila esta en los bits 5 a 7
+C 0x8849 al byte alto
+C 0x884f y la columna, por ocho
+C 0x8850 direccion de la VRAM, byte bajo
+C 0x8853 ocho lineas
+C 0x8856 a la VRAM
+C 0x8858 la linea siguiente del Spectrum: 256 bytes mas alla
+C 0x8861 la casilla siguiente
+C 0x8866 el tercio siguiente
+C 0x886b se acabo la pantalla
+C 0x8874 la casilla, por ocho
+C 0x8877 direccion de la VRAM, byte bajo
+C 0x887b a partir de 0x2000, para escribir
+C 0x8881 los registros de repuesto
+C 0x8883 la tinta
+C 0x8891 el papel
+C 0x889e a la VRAM
+C 0x88a0 ocho lineas
+C 0x880f copia 6912 bytes
+C 0x884d la direccion de la VRAM
+C 0x8878 la direccion de la VRAM
+C 0x887d la direccion de la VRAM

@@ -1,0 +1,27 @@
+B 0x8800 ===== UNA PANTALLA DE SPECTRUM =====
+B 0x8800 Los dos ficheros scr1 son el mismo programa con dos pantallas distintas: la primera es el dibujo de carga y la segunda, el salpicadero del coche,
+B 0x8800 que ya no se borra: el juego solo pinta encima. Cada una va como en la memoria de un Spectrum, 6.144 bytes de puntos en su orden y 768
+B 0x8800 colores; el programa la lleva a 0x4000, que es donde la tiene un Spectrum, y de ahi a la VRAM del MSX.
+L 0x8800 ensena
+= 8800 |RAM en las cuatro paginas||la pantalla, detras de este programa|donde la tiene un Spectrum|6.912 bytes||los puntos||6.144|a la VRAM|los colores||768|a la VRAM||las paginas 0 y 1, otra vez con las ROM||
+L 0x8831 a_la_vram Lleva BC bytes de HL a la VRAM; DE, su direccion de Spectrum
+= 8831 |||||los colores van aparte|||desde 0x5800|el tercio de la pantalla||la fila esta en los bits 5 a 7||||||al byte alto||||y la columna, por ocho|direccion de la VRAM, byte bajo||byte alto, para escribir
+L 0x8852 casilla Los ocho bytes de una casilla
+= 8852 |ocho lineas
+L 0x8855 linea
+= 8855 |a la VRAM|la linea siguiente del Spectrum: 256 bytes mas alla|||||||la casilla siguiente||||el tercio siguiente|||se acabo la pantalla||
+L 0x886d casilla_fin
+L 0x886f colores Los colores: cada byte del Spectrum son ocho del MSX
+= 886f ||||la casilla, por ocho|||direccion de la VRAM, byte bajo|||a partir de 0x2000, para escribir||
+L 0x8880 un_color
+= 8880 |los registros de repuesto||la tinta||||||||||el papel||||||||el color de MSX de los dos|ocho lineas
+L 0x889e ocho_veces
+= 889e a la VRAM|||||||||
+D 0x88ac 0x88b4 tintas Los ocho colores del Spectrum como tinta del MSX
+D 0x88b4 0x88bc papeles Los mismos, como papel
+D 0x88bc 0x8900 resto Lo que habia en la memoria al grabar: el final de otro programa. Nadie lo ejecuta
+D 0x8900 0xa100 puntos_pantalla La pantalla: 6.144 bytes en el orden del Spectrum
+F 0x8900 32
+D 0xa100 0xa400 colores_pantalla Sus colores: 24 filas de 32
+F 0xa100 32
+D 0xa400 0xa402 sobran_dos Dos bytes que no se copian

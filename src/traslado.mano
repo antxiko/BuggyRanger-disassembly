@@ -1,0 +1,16 @@
+B 0xdac0 ===== LLEVA EL JUEGO A SU SITIO =====
+B 0xdac0 Se carga sin arrancar. buggy0 y buggy1, los dos ficheros grandes, no llevan programa que los mueva: su arranque apunta aqui. El juego ocupa lo
+B 0xdac0 que el BASIC necesita para leer la cinta, asi que los dos trozos pasan primero a la RAM que hay debajo de las ROM (0x0000-0x8BC1) y, con todo
+B 0xdac0 leido, 26 bytes que se van a 0xF975 los suben a 0x5EEC-0xEAAC.
+L 0xdac0 trozo_1 El arranque de buggy0
+= dac0 |donde carga|a la RAM de debajo de la BIOS|0x4A1A bytes: el ultimo, un 0xE1, no va||las ranuras del BASIC, para que siga con la cinta|
+L 0xdad2 trozo_2 El arranque de buggy1
+= dad2 |||0x41A7 bytes: el ultimo, un 0x12, no va||lo que sigue|fuera de donde va a escribir|26 bytes||y continua alli
+B 0xdaee ----- lo que se ejecuta en 0xF975 -----
+L 0xdaee sube Los dos trozos a su sitio; primero el segundo, que es el de mas arriba
+= daee |0xA906-0xEAAC||||0x5EEC-0xA905|||al juego
+L 0xdb07 ranuras_basic Vuelve a las ranuras del BASIC
+= db07 las del BASIC
+L 0xdb0e toda_ram Pone RAM en las cuatro paginas
+= db0e |las subranuras||las ranuras
+D 0xdb1b 0xdb1c sobra_un_byte Un byte detras del ret

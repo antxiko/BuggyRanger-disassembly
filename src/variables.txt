@@ -1,0 +1,76 @@
+# direccion y que guarda; lo usa tools/anota.py
+0038 el salto de la interrupcion
+0039 la direccion de la interrupcion
+A909 lo que cambia la velocidad del coche: +1 o -4
+A90C la fila donde se escribe (0 a 10); en 0xA90D, la columna
+A922 los cuadros: lo sube la interrupcion
+A923 1: la interrupcion atiende los avisos y las luces
+A925 el mando, ya traducido: direccion y disparos
+A926 el disparo 1 de la vuelta anterior
+A927 el disparo 2 de la vuelta anterior
+A928 la fase: 0, 1 o 2
+A929 la zona: 0 o 1
+A92A el punto del recorrido donde se empieza
+A92C donde empieza el fondo de la zona
+A92E donde empieza la lista de lo que sale en la zona
+A930 los puntos, de diez en diez
+A932 los puntos que cuentan para la vida extra
+A934 los puntos de lo que se esta repasando
+A938 las vidas
+A939 la energia: 0 a 255
+A93A el combustible: 0 a 63
+A93B vueltas para gastar un punto de combustible
+A93F las granadas
+A940 la municion de la torreta: 0, balas; 1, bolas que hacen el doble de dano
+A941 las balas: 0 a 127
+A942 el sonido que toca al acabar la vuelta
+A943 por donde va el recorrido, en puntos
+A945 la velocidad del coche: 1 a 8
+A947 1: la torreta va suelta
+A948 1: el jugador ha muerto
+A955 la figura del ultimo tiro que ha dado
+A956 la ficha del coche
+A957 la x del coche
+A959 la altura del coche
+A95A los cuadros que le quedan al movimiento del coche
+A95D la ficha de la rueda de detras
+A964 la ficha de la rueda de delante
+A96B la ficha de la carroceria
+A972 la figura de la torreta: la direccion en que apunta
+A973 la x de la torreta
+A975 la altura de la torreta
+A979 la ficha del asiento de la torreta
+A97A la x del asiento de la torreta
+A97C la altura del asiento de la torreta
+A980 la direccion de cada mando
+A988 las fichas de las cosas: 20 de 14 bytes
+AAA0 lo destruido de cada tipo
+AAA1 lo destruido del tipo 1
+AAC8 de que tipo es cada figura
+AB27 las once hojas del repaso
+ABB3 los tiros: 8 de 7 bytes
+AC52 una letra de la barra de energia
+ACBC la cifra que se escribe detras de VIDAS, FASE y ZONA
+AD1F las cinco cifras de un numero
+B657 los registros del PSG preparados
+B659 la nota del canal B
+B65B la nota del canal C
+B65D el tono del ruido
+B65E el mezclador del PSG
+B661 el volumen del canal C
+B664 el ultimo registro preparado
+B665 el efecto que se pide
+B667 los efectos que estan sonando: 8 parejas de numero y paso
+B677 el hueco del ultimo efecto
+C6B9 los cuadros que faltan para seguir con el aviso
+C6BB 1: hay un aviso pasando
+C6BC por donde va el aviso
+C6BF lo que le queda encendida a la luz de la derecha
+C6C0 lo que le queda encendida a la luz de la izquierda
+C8AE bytes de una columna de la figura
+C8B0 los puntos que se corre la figura, y 8 si lleva mascara
+C8B1 la rutina que la pinta
+CAD4 la pila, mientras se usa para copiar
+CDF5 la tecla del disparo 2
+CDF6 la tecla de la izquierda
+CEE1 la entrada de la tabla que corre el fondo

@@ -1,0 +1,2384 @@
+# Generado por tools/anota.py a partir de src/*.mano. No se edita.
+B 0x5eec ===== LOS DIBUJOS =====
+B 0x5eec Los del fondo son solo tinta; las figuras llevan la mascara al lado: dos bytes por cada ocho puntos, primero la tinta y luego lo que se deja
+B 0x5eec del fondo. Todos van por columnas, de izquierda a derecha, y cada columna de abajo arriba, que es como esta el lienzo.
+D 0x5eec 0x6d6c dibujos_fondo Los 72 dibujos del fondo; las medidas, en 0xD0ED
+D 0x6d6c 0x9f66 figuras Las 99 figuras con su mascara; las medidas, en 0xCF61
+F 0x6d6c 2
+D 0x9f66 0x9f7e hueco_figuras Ceros
+D 0x9f7e 0x9fb4 tabla_bloques Los 27 bloques del fondo, de 256 puntos cada uno. Distancias desde aqui
+F 0x9f7e w9
+D 0x9fb4 0x9fe2 resto_bloques Codigo de otro programa ("call 0xDE30", "call 0xD957"...) que quedo detras de la tabla. Ningun mapa pide un bloque mayor que el 26
+D 0x9fe2 0xa8fc bloques Lo que lleva cada bloque: dibujo, x y altura; un 0 lo cierra
+F 0x9fe2 1,3
+D 0xa8fc 0xa906 hueco_bloques Ceros
+B 0xa906 ===== EL ARRANQUE Y LAS VARIABLES =====
+L 0xa906 arranque
+D 0xa909 0xa90a impulso Lo que cambia la velocidad del coche
+D 0xa90a 0xa90c var_1 No se ha visto que nadie lo use
+D 0xa90c 0xa90e cursor La fila (0 a 10) y la columna donde se escribe
+D 0xa90e 0xa922 prueba_impresion "PRUEBA DE IMPRESION", un texto que no escribe nadie
+D 0xa922 0xa924 var_int Los cuadros y si la interrupcion atiende avisos y luces
+D 0xa924 0xa949 var_partida Las variables de la partida
+D 0xa949 0xa955 cajas Las dos cajas del choque que se esta mirando: abajo, izquierda, arriba y derecha
+D 0xa955 0xa956 tiro_dado La figura del ultimo tiro que ha dado
+D 0xa956 0xa980 ficha_coche Las seis fichas del jugador, de 7 bytes: coche, rueda de detras, rueda de delante, carroceria, torreta y su asiento
+F 0xa956 7
+D 0xa980 0xa988 direcciones Las ocho direcciones en que apunta la torreta
+D 0xa988 0xaaa0 cosas Las fichas de lo que hay en pantalla: 20 de 14 bytes
+F 0xa988 14
+D 0xaaa0 0xaac8 destruidos Lo destruido de cada tipo, para el repaso del final de la fase
+D 0xaac8 0xab27 tipo_figura De que tipo es cada figura; 0, no se cuenta
+D 0xab27 0xab74 hojas Las once hojas del repaso: figura (o la direccion de una lista), x, altura, texto y puntos, de diez en diez
+F 0xab27 7
+D 0xab74 0xab89 lista_flip La figura de FLIP-FLIP, en tres piezas: figura, x y altura
+F 0xab74 4
+D 0xab89 0xab9e lista_tr54 La del tanque TR54: el fuego, el tanque y las tres ruedas
+F 0xab89 4
+D 0xab9e 0xabb3 lista_tanque La del tanque lanzacohetes
+F 0xab9e 4
+D 0xabb3 0xabeb tiros Los tiros: 8 de 7 bytes
+F 0xabb3 7
+B 0xabeb ===== LAS LETRAS =====
+L 0xabeb empieza
+L 0xabee escribe Escribe los textos de HL hasta un 0. 0x16: detras van la fila y la columna
+L 0xabfe escribe_sitio
+L 0xac08 avanza_cursor Pasa a la columna siguiente, y a la otra fila si se acaba
+L 0xac21 barra_energia Pinta la barra de energia en la pantalla del salpicadero
+L 0xac33 barra_casilla
+D 0xac52 0xac5a letra_barra Los ocho bytes de una casilla de la barra
+L 0xac5a pinta_casilla Llena una casilla de la VRAM con el byte C
+L 0xac70 escribe_y_ensena Escribe los textos de HL y ensena el lienzo
+L 0xac77 pantalla_negra La ventana en negro y el lienzo vacio
+D 0xac84 0xac92 t_ready Texto: GET  READY. Lo que se ensena al empezar es otro, el aviso 0x0C
+D 0xac92 0xac9c t_zona Texto: ZONA
+D 0xac9c 0xaca6 t_fase Texto: FASE
+D 0xaca6 0xacb2 t_completa Texto: COMPLETA
+D 0xacb2 0xacbc t_vidas Texto: VIDAS
+D 0xacbc 0xacbe cifra La cifra que se escribe detras
+D 0xacbe 0xacca t_bonus Texto: BONUS. No lo escribe nadie
+D 0xacca 0xacf7 t_game_over Texto: GAME OVER y la firma, (C) DINAMIC - IRON BYTE 1990
+D 0xacf7 0xad04 t_parcial Texto: PARCIAL
+D 0xad04 0xad11 t_total Texto: TOTAL
+D 0xad11 0xad1f t_vida_extra Aviso: VIDA EXTRA, dos segundos y limpiar
+D 0xad1f 0xad26 cifras Las cinco cifras de un numero y el 0 que lleva siempre detras
+L 0xad26 escribe_numero Escribe HL en cinco cifras y un 0 detras
+L 0xad30 a_cifras Pasa HL a cinco cifras en 0xAD1F
+L 0xad58 una_cifra Las veces que cabe DE en HL
+D 0xad66 0xaede letras_aviso Las letras de los avisos: el espacio y la A a la Z, de 14 lineas. No hay cifras ni signos: salen en blanco
+F 0xad66 14
+D 0xaede 0xb0b8 letras Las letras de la ventana, de 8 lineas, desde el espacio. En 0xADE0 empezaria el caracter 0
+F 0xaede 2,8
+D 0xb0b8 0xb0e8 iconos_municion Los dos dibujos de la municion: balas y bolas, de 3 x 8 casillas
+F 0xb0b8 3
+D 0xb0e8 0xb136 deposito El deposito del salpicadero: la parte llena, el borde y la vacia; se pinta desde mas arriba o mas abajo
+F 0xb0e8 2
+B 0xb136 ===== EL REPASO DE LO DESTRUIDO =====
+B 0xb136 Al acabar una fase salen once hojas, una por tipo de enemigo, con su dibujo, su texto y los puntos. Es el unico momento en que se puntua por
+B 0xb136 destruir: durante el juego solo se cuentan.
+L 0xb136 repaso Ensena las once hojas y suma los puntos
+L 0xb13f repaso_hoja
+L 0xb156 hoja Una hoja: el dibujo, el texto y los puntos de uno en uno
+L 0xb17b hoja_figura
+L 0xb17e hoja_texto
+L 0xb1a2 hoja_suma Suma de uno en uno
+L 0xb1bb hoja_espera
+L 0xb1c5 hoja_lista Pinta las figuras de una lista
+L 0xb1d9 escribe_parcial Escribe PARCIAL y lo que se lleva sumado
+L 0xb1eb escribe_total Escribe TOTAL y los puntos
+B 0xb1fb ===== EL SONIDO =====
+B 0xb1fb No hay musica: solo efectos. La lista de 0xB1FD trae 30, del 0 al 29, y este juego pide 11. Los 750 bytes de los efectos estan, iguales, en El Capitan Trueno, de Dinamic.
+D 0xb1fd 0xb239 tabla_efectos Donde empieza cada efecto, del 0 al 29
+F 0xb1fd w10
+D 0xb239 0xb527 efectos Los 30 efectos: los pasos (bit 7: es un tono; sin el, ruido) y dos bytes por paso
+L 0xb527 toca Lo que toca cada interrupcion: prepara los registros del PSG y los escribe
+L 0xb541 toca_registro
+L 0xb54d efectos_vivos Repasa los ocho sitios de efectos
+L 0xb55f efecto Un paso de un efecto
+L 0xb57e efecto_paso
+L 0xb59b efecto_ruido
+L 0xb5c2 efecto_mezcla
+L 0xb5c6 busca_nota Los dos bytes que da el PSG para la nota A
+L 0xb5c9 lee_palabra HL = la palabra A de la tabla HL
+L 0xb5cc lee_puntero HL = lo que hay en HL
+L 0xb5d1 mas_dos_a HL = HL + 2 x A
+L 0xb5d8 pide_sonido Pide el efecto A: entra el primero y corre a los demas
+L 0xb5e6 pide_busca Busca el primer sitio libre
+L 0xb5f0 pide_corre
+D 0xb5f7 0xb657 notas Lo que hay que dar al PSG para cada nota: cuatro octavas
+F 0xb5f7 w12
+D 0xb657 0xb665 registros_psg Los catorce registros del PSG, preparados
+D 0xb665 0xb679 sitios_efectos El efecto que entra y los ocho sitios: numero y paso
+F 0xb665 2
+B 0xb679 ===== LA PARTIDA =====
+L 0xb679 programa Prepara la interrupcion y va al menu
+L 0xb67c menu_nueva
+L 0xb67f menu
+L 0xb687 empieza_vida
+L 0xb693 vuelta La vuelta del juego
+L 0xb6d8 vuelta_muerto
+L 0xb6ee fin_partida
+L 0xb6fb game_over Ensena GAME OVER y espera una tecla
+L 0xb70e mira_muerte Mira si se ha acabado la energia o el combustible
+L 0xb71d muere
+L 0xb730 gasta Gasta un punto de combustible cada 32 vueltas
+L 0xb754 partida_nueva Pone la partida a cero y prepara la pantalla
+L 0xb75b pon_a_cero
+L 0xb779 prepara_vida Llena los depositos y vuelve al ultimo punto de salida
+L 0xb78f prepara_fase Olvida lo destruido y prepara la zona
+L 0xb792 prepara_zona Vacia las fichas y coloca el coche en el punto de salida
+L 0xb7d4 pinta_salpicadero Pinta la municion, la energia, las balas y el combustible
+L 0xb7e1 busca_zona Donde estan el fondo y la lista de la zona
+L 0xb805 lista_limpia Marca como pendiente todo lo que sale en la zona
+L 0xb808 lista_uno
+L 0xb815 olvida_destruidos Pone a cero la cuenta de lo destruido
+L 0xb820 pon_balas La torreta vuelve a las balas
+L 0xb823 pon_bolas La torreta dispara bolas
+L 0xb82c ret_suelto Un ret al que no llega nadie
+B 0xb82d ===== EL MANDO =====
+B 0xb82d Con la torreta en el coche, cada direccion hace dos cosas: la primera pulsacion la apunta hacia alli y, si ya apuntaba, manda al coche. Las de abajo
+B 0xb82d no valen. Con la torreta suelta, las direcciones la llevan por el aire.
+L 0xb82d manda Lee el mando y hace lo que diga
+L 0xb85a manda_salta
+L 0xb86a manda_sigue Avanza el coche y mira los disparos
+L 0xb88f manda_disparo2
+L 0xb8b2 manda_granada
+L 0xb8b7 manda_fin
+D 0xb8bb 0xb8cb mando_coche Con la torreta en el coche: derecha, arriba y derecha, arriba, arriba e izquierda, izquierda, y las tres de abajo
+F 0xb8bb w8
+D 0xb8cb 0xb8db mando_suelta Con la torreta suelta, en el mismo orden
+F 0xb8cb w8
+L 0xb8db nada No hace nada
+L 0xb8dc vuela_izq_arr La torreta, arriba y a la izquierda
+L 0xb8e1 vuela_der_arr La torreta, arriba y a la derecha
+L 0xb8e6 vuela_izq_aba La torreta, abajo y a la izquierda
+L 0xb8eb vuela_der_aba La torreta, abajo y a la derecha
+L 0xb8f0 vuela_arriba La torreta, arriba
+L 0xb8f6 vuela_abajo La torreta, abajo
+L 0xb8f9 vuela_derecha La torreta, a la derecha
+L 0xb8fc vuela_izquierda La torreta, a la izquierda
+L 0xb8ff vuela_y Cambia la altura, entre 6 y 60
+L 0xb902 vuela_y_a Suma A a la altura de la torreta
+L 0xb912 vuela_x Cambia la x, entre 20 y 200
+L 0xb915 vuela_x_a Suma A a la x de la torreta
+L 0xb927 paso_vuelo Mira si se posa, y da el paso: ocho puntos, o menos ocho
+L 0xb934 posa Si la torreta esta a menos de 8 puntos de su asiento, se vuelve a acoplar
+L 0xb981 suelta La torreta sale del coche
+L 0xb9b2 acelera Un punto mas de velocidad, hasta 8
+L 0xb9c5 frena Un punto menos, hasta 2
+L 0xb9d6 cambia_velocidad
+L 0xb9d9 empuja_coche El coche se adelanta o se retrasa en la pantalla
+L 0xb9fa salta_adelante Salta hacia delante; cuanto mas corre, mas lejos
+L 0xba08 salta_arriba Salta en el sitio
+L 0xba13 marcha La velocidad, de tres maneras: 0, 1 o 2
+L 0xba1d gira_torreta Apunta la torreta a la direccion A. Vuelve con Z si ya estaba o no se puede
+L 0xba39 gira_pone
+L 0xba3d gira_fin
+B 0xba3e ----- cuentas -----
+L 0xba3e suma_limitada DE + A, sin salir de HL a BC; en HL, lo que se ha pasado
+L 0xba67 suma_bajo
+L 0xba6c suma_minimo
+L 0xba71 suma_alto
+L 0xba7b suma_justa
+L 0xba7f suma_fin
+L 0xba85 ix_mas_de IX = IX + DE
+L 0xba91 ix_menos_de IX = IX - DE
+L 0xba9d ix_menos_bc IX = IX - BC
+L 0xbaa9 suma_limitada_8 E + A, sin salir de C a B
+L 0xbab6 suma8_minimo
+L 0xbaba suma8_alto
+B 0xbabf ----- los tiros -----
+L 0xbabf tira_granada Una granada desde el coche, con la torreta suelta
+L 0xbaf9 dispara Una bala desde la torreta
+L 0xbb23 dispara_ficha Prepara el tiro con los cuatro datos de HL
+L 0xbb2c dispara_sitio
+L 0xbb4c dispara_guion
+L 0xbb62 mueve_tiros Mueve los tiros; se acaban al salir de la pantalla
+L 0xbb6b mueve_tiro
+L 0xbb9d borra_tiro
+L 0xbba1 mueve_tiro_fin
+B 0xbba8 ===== LO QUE SALE =====
+B 0xbba8 La lista de la zona trae un grupo para cada tramo de 256 puntos. Cuando el recorrido entra en un tramo, salen las formaciones del grupo, cada una un
+B 0xbba8 tramo por delante, o por detras, y se marca con el bit 7 para no repetirla.
+L 0xbba8 saca_grupo Al entrar en un tramo, saca lo que le toca
+L 0xbbc6 saca_formacion
+L 0xbbd3 saca_sitio
+L 0xbbe6 pon_formacion Crea las cosas de la formacion A, en DE y a la altura C
+L 0xbbf1 pon_cosa
+L 0xbc3f mueve_cosas Mueve las veinte cosas y hace lo que diga su conducta
+L 0xbc48 mueve_cosa
+L 0xbc89 borra_cosa
+L 0xbc8d mueve_cosa_fin
+L 0xbc94 pon_clase Le pone los datos de la clase A
+L 0xbceb busca_cosa Busca una ficha de cosa libre; con acarreo, no hay
+L 0xbcf7 busca_tiro Busca una ficha de tiro libre; con acarreo, no hay
+L 0xbd01 busca_ficha
+L 0xbd0d borra_cosas Vacia las veinte fichas
+L 0xbd15 borra_tiros Vacia los ocho tiros
+L 0xbd1b borra_fichas
+L 0xbd23 traduce_mando De un bit por tecla a una direccion, 1 a 8; bits 4 y 5, los disparos
+D 0xbd41 0xbd51 direccion_mando La direccion de cada combinacion de arriba, abajo, derecha e izquierda
+L 0xbd51 hl_mas_a HL = HL + A
+L 0xbd58 salta_tabla Salta a la direccion que hay en HL
+L 0xbd5d con_signo DE = E con su signo
+L 0xbd66 cambia_signo DE = -DE
+L 0xbd70 guion_coche Pone el guion A al coche
+L 0xbd78 guion_torreta Pone el guion A a la torreta
+B 0xbd80 ===== EL COCHE Y LOS GUIONES =====
+B 0xbd80 Un guion son pasos de cuatro bytes: cuadros, figura, avance y subida. El bit 6 de los cuadros repite el paso hasta tocar el suelo y el bit 7 salta a otro
+B 0xbd80 guion. El coche usa la figura como numero de postura: de ella salen la carroceria, las ruedas y la torreta.
+L 0xbd80 mueve_coche Un paso del coche y de sus piezas
+L 0xbd95 coche_postura
+L 0xbda1 coche_sitio
+L 0xbdbb coche_x
+L 0xbddc coche_piezas
+L 0xbe08 torreta_suelta
+L 0xbe17 torreta_suelta_mueve
+L 0xbe22 pon_postura Coloca las piezas del coche en la postura A
+L 0xbe55 pon_pieza Tres bytes: figura o guion, x y altura
+L 0xbe67 pieza_figura
+L 0xbe6a pieza_sitio
+L 0xbe79 un_paso Un paso del guion de IX: figura, x y altura
+L 0xbe86 paso_figura
+L 0xbe89 paso_sitio
+L 0xbeaf pon_guion Pone el guion A a la ficha IX
+L 0xbeb7 lee_guion
+L 0xbebc lee_paso Lee el paso de HL
+L 0xbed7 avanza_guion Gasta un cuadro del guion: B, la subida; C, el avance; A, la figura si estrena paso. Sin acarreo, no hay guion
+L 0xbf02 guion_gasta
+L 0xbf24 guion_sigue
+L 0xbf32 guion_si
+L 0xbf33 guion_fin
+B 0xbf36 ----- lo que se pinta -----
+L 0xbf36 pinta_tiros Pinta los tiros
+L 0xbf58 pinta_detras Pinta las cosas que van detras del coche
+L 0xbf5c pinta_delante Pinta las que van delante
+L 0xbf60 pinta_cosas
+L 0xbf6f pinta_cosa
+L 0xbf88 pinta_coche Pinta la torreta, la carroceria y las ruedas
+L 0xbfc2 pinta_ficha Pinta la figura de IX con la x DE y la altura L por delante
+L 0xbfdd pinta_ficha_aqui Pinta la figura de IX en su sitio
+L 0xbff3 pinta_figura Pinta la figura A en la x DE y la altura L
+L 0xc00a busca_caja La caja de choque de la figura A
+L 0xc020 busca_figura Las medidas y el dibujo de la figura A: B, alto; C, columnas; IX, los bytes
+L 0xc02f busca_fondo Lo mismo para el dibujo A del fondo
+L 0xc03e lee_medidas Lee los cuatro bytes de la entrada A, que se cuentan desde la 1
+L 0xc05d busca_aviso HL = el aviso A
+L 0xc062 busca_bloque HL = la distancia del bloque A del fondo
+L 0xc067 busca_guion HL = el guion A
+L 0xc06c busca_grupo HL = el grupo A
+L 0xc071 busca_formacion HL = la formacion A
+L 0xc076 busca_en_tabla
+L 0xc084 en_cajas IX = la caja A
+L 0xc08a en_clases IX = la clase A
+L 0xc090 en_tiros IX = el tiro A. No la llama nadie
+L 0xc096 en_bocas IX = de donde sale la bala con la direccion A
+L 0xc09c en_posturas IX = la postura A
+L 0xc0a2 en_registros IX = el registro A de una tabla que empieza por lo que mide cada uno
+L 0xc0b4 en_registros_suma
+B 0xc0bc ===== LOS CHOQUES =====
+B 0xc0bc Cada figura tiene su caja (0xE284). La del que mira va a 0xA949 y la del otro a 0xA94F, y 0xC186 las compara.
+L 0xc0bc le_da_un_tiro Mira si algun tiro toca la caja preparada; con acarreo, si. En 0xA955, que tiro
+L 0xc0c9 tiro_mira
+L 0xc0fc tiro_apunta
+L 0xc100 tiro_estalla
+L 0xc105 tiro_sigue
+L 0xc11a toca_coche Mira si el coche toca la caja preparada, pieza a pieza
+L 0xc137 toca_rueda_detras La rueda de detras toca la caja?
+L 0xc13e toca_rueda_delante La rueda de delante toca la caja?
+L 0xc145 toca_carroceria La carroceria toca la caja?
+L 0xc14c toca_torreta La torreta toca la caja?
+L 0xc162 toca_pieza
+L 0xc168 toca_con_coche
+L 0xc172 toca_mira
+L 0xc186 se_tocan Compara las dos cajas; con acarreo, se tocan
+L 0xc1b8 se_tocan_fin
+L 0xc1bc caja_del_que_mira Prepara la caja del que mira
+L 0xc1c4 caja_del_otro Prepara la caja del otro
+L 0xc1cc pon_caja Las cuatro orillas: la altura A y la x DE de la caja, mas el sitio de la ficha
+B 0xc1f1 ===== LAS CONDUCTAS =====
+B 0xc1f1 Cada cosa lleva dos numeros. El primero dice que le pasa cuando la tocan; el segundo, que suelta o que manda. 0xC211 los lleva a su rutina.
+L 0xc1f1 conducta Hace la conducta A de la cosa IX
+L 0xc20f conducta_fin
+D 0xc211 0xc251 tabla_conductas Las 32 conductas; las de "nada" estan libres
+F 0xc211 w8
+L 0xc251 es_bache 1 y 2: el monton de tierra. Solo hace dano si lo pisa la rueda de delante
+L 0xc259 bache_delante
+L 0xc267 es_premio 7: lo que se coge con la torreta
+L 0xc283 premio_2
+L 0xc28c premio_3
+L 0xc297 premio_4
+L 0xc2a2 premio_5
+L 0xc2ae premio_6
+L 0xc2bc es_deposito 8: lo que se coge con el coche, y solo con la torreta puesta
+L 0xc2e0 deposito_2
+L 0xc2eb deposito_3
+L 0xc2f5 es_moto 9: las motos y el escarabajo. Solo valen los tiros de atras y los de arriba
+L 0xc311 moto_acierto
+L 0xc316 moto_choca
+L 0xc33d moto_torreta
+L 0xc341 es_formacion 10: al destruir una se va toda la formacion
+L 0xc359 formacion_adios
+L 0xc35f es_obstaculo 4: la basura, los escombros y la bomba de agua. Frena al coche con la rueda de delante
+L 0xc385 es_serpiente 5: el tiro no le quita a el, sino al ultimo de su formacion
+L 0xc397 serpiente_choca
+L 0xc39a es_muro 3: para los tiros y al coche
+L 0xc3a0 muro_choca
+L 0xc3b9 es_mina 6: la mina. Al chocar tambien se gasta ella
+L 0xc3d3 enciende_flecha Enciende la flecha del lado por donde viene, si aun no se ve
+L 0xc3ed flecha_izquierda
+L 0xc3f1 se_quita 0x11: se destruye sola
+L 0xc3f5 tira_1 0x12: una bala abajo y a la izquierda
+L 0xc3fb tira_2 0x13: una hacia abajo
+L 0xc401 tira_3 0x14: una abajo y a la derecha
+L 0xc407 tira_tres 0x15: las tres
+L 0xc411 tira_llama 0x16: el fuego o el cohete
+L 0xc417 tira_bomba 0x17: una bomba
+L 0xc41d tira_0x78 0x18: la formacion 0x78, que no existe: hay 72. Ninguna clase la usa
+L 0xc423 tira Crea la formacion A donde esta la cosa IX
+L 0xc437 fin_zona 0x19: el final de la zona
+L 0xc453 fija_salida 0x1B: desde aqui se sale si se pierde una vida
+L 0xc462 fin_fase 0x1A: el final de la fase
+L 0xc495 mision_cumplida El final del juego
+L 0xc4ae ha_llegado Con acarreo, la cosa IX esta en los 15 primeros puntos de la ventana
+L 0xc4c3 prepara_choque Prepara la caja de la cosa IX
+L 0xc4cd quita_energia Le quita al jugador el dano de la cosa
+L 0xc4de le_dan Si le dan, le quita aguante: uno las balas y dos la bola
+L 0xc4f3 golpea_torreta Si toca a la torreta suelta, la manda dando vueltas
+L 0xc51f quita_formacion Destruye todas las que salieron con ella
+L 0xc545 ultimo_formacion IX = la ultima ficha viva de la misma formacion
+L 0xc563 quita_aguante Un punto menos de aguante; con acarreo, destruida
+L 0xc575 destruye La cuenta y le pone el guion de explotar; con acarreo, si se podia
+L 0xc59e suma_combustible Suma A al combustible, hasta 63
+L 0xc5a5 suma_energia Suma A a la energia, hasta 255
+L 0xc5ac suma_balas Suma A a las balas, hasta 127
+L 0xc5b3 suma_granadas Suma A a las granadas, hasta 127
+L 0xc5ba suma_hasta (HL) = (HL) + A, sin pasar de D
+L 0xc5c3 suma_puntos Suma DE a los puntos, que no pasan de 65.000 (650.000)
+L 0xc5e9 suma_vida Una vida mas, hasta 9
+L 0xc5f5 suma_vida_fin
+L 0xc5f6 game_over_nada Nada
+B 0xc5f7 ===== LOS ROTULOS Y LOS AVISOS =====
+L 0xc5f7 rotulo_completa FASE n COMPLETA
+L 0xc602 rotulo_empieza FASE, ZONA y VIDAS, y espera una tecla
+L 0xc60b rotulo_vidas
+L 0xc62e rotulo_fase Escribe FASE y su numero
+L 0xc641 rotulo_zona Escribe ZONA y su numero
+L 0xc654 escribe_completa Escribe COMPLETA
+L 0xc65b cuenta_destruido Uno mas del tipo de la figura A
+L 0xc66c busca_tipo HL = de que tipo es la figura A
+L 0xc673 prepara_interrupcion La pila debajo del juego y un jp a 0xC68A en 0x0038
+L 0xc68a interrupcion Cada cuadro: el sonido, los avisos y las luces
+D 0xc6b9 0xc6c1 var_avisos Las variables de los avisos y de las flechas
+L 0xc6c1 calla_avisos Deja los avisos y las flechas en su sitio
+L 0xc6d0 flecha_derecha Enciende la flecha de la derecha 64 cuadros
+L 0xc6dc flecha_izq Enciende la de la izquierda
+L 0xc6e8 pon_aviso Pone el aviso HL, si no hay otro
+L 0xc705 parpadean_flechas Las dos flechas
+L 0xc726 parpadea Cada ocho cuadros, rojo o blanco
+L 0xc73a pasa_aviso El aviso, letra a letra
+L 0xc750 aviso_sigue
+L 0xc75f aviso_letra
+L 0xc77e aviso_codigo_4
+L 0xc785 aviso_codigo_c
+L 0xc78e aviso_pon_letra
+L 0xc798 aviso_guarda
+L 0xc79b aviso_fin
+L 0xc79c limpia_aviso Saca el aviso con diez espacios
+L 0xc7aa entra_letra Corre el rotulo una casilla a la izquierda y pone la letra A
+L 0xc7d1 entra_linea
+L 0xc7db entra_casilla
+L 0xc807 baja_linea DE, una linea mas abajo en la VRAM
+L 0xc812 pinta_municion Pinta en el salpicadero la municion que lleva la torreta
+L 0xc81e pinta_icono
+L 0xc825 pinta_recuadro Copia B lineas de C casillas a la VRAM
+L 0xc827 pinta_recuadro_casilla
+L 0xc843 pinta_balas El deposito de las balas
+L 0xc84d pinta_combustible El del combustible
+L 0xc855 pinta_deposito Pinta un deposito con el nivel A / 4
+L 0xc86e a_casilla Copia ocho bytes de DE a la casilla HL de la VRAM
+L 0xc88b baja_linea_hl HL, una linea mas abajo en la VRAM
+L 0xc896 ventana_blanca_brillo Los colores de la ventana: blanco sobre negro
+L 0xc89a ventana_clara Los colores de la ventana: negro sobre blanco
+L 0xc89c ventana_colores Pone el color A en la ventana, 11 filas de 30
+B 0xc8ae ===== COMO SE PINTA =====
+B 0xc8ae El juego pinta en un lienzo de 88 lineas en 0xF000 y luego lo ensena entero. Cada pagina de 256 bytes es una columna de casillas: en 0x00-0x57, las 16
+B 0xc8ae primeras, y en 0x80-0xD7, las otras 16, siempre de abajo arriba. Subir una linea es sumar 1.
+D 0xc8ae 0xc8b3 var_pintor Lo que mide una columna del dibujo, cuanto se corre y la rutina que toca
+L 0xc8b3 pinta_sin_mascara Pinta un dibujo del fondo
+L 0xc8b7 pinta_con_mascara Pinta una figura con su mascara
+L 0xc8b9 pinta
+L 0xc8c4 pinta_recorta
+L 0xc8d2 pinta_alto
+L 0xc8f6 pinta_por_arriba
+L 0xc917 pinta_por_abajo
+L 0xc921 pinta_columnas
+L 0xc937 pinta_salta_columnas
+L 0xc93f pinta_mitad
+L 0xc947 pinta_elige
+L 0xc961 pinta_columna Una columna del dibujo
+L 0xc970 pinta_columna_sig
+L 0xc990 no_se_ve
+L 0xc993 pintada
+L 0xc994 pinta_fin
+D 0xc995 0xc9b5 tabla_pintores Las 16 rutinas: ocho sin mascara, que no corren el dibujo, y ocho con ella, de 0 a 7 puntos
+F 0xc995 w8
+L 0xc9b5 pinta_fondo Sin mascara: copia la columna
+L 0xc9c1 corre_0 Con mascara, sin correr
+L 0xc9cc corre_1 Un punto a la derecha
+L 0xc9e2 corre_2 Dos puntos
+L 0xca00 corre_3 Tres puntos
+L 0xca25 corre_7 Siete: uno a la izquierda
+L 0xca3b corre_6 Seis: dos a la izquierda
+L 0xca59 corre_5 Cinco: tres a la izquierda
+L 0xca7e corre_4 Cuatro
+L 0xcaa9 pon_dos_bytes Un byte en esta columna y lo que se sale, en la siguiente
+L 0xcac5 pon_segundo
+L 0xcaca pon_siguiente
+L 0xcad1 pon_acaba
+D 0xcad4 0xcad6 pila_guardada La pila, mientras se usa para copiar
+L 0xcad6 ensena_lienzo Lleva el lienzo a la ventana
+L 0xcae2 ensena_fila_sig
+L 0xcaea ensena_fila
+L 0xcaf7 ensena_fila_dos Una fila de casillas: las 15 de una mitad y las 15 de la otra
+L 0xcb04 ensena_quince Quince casillas
+L 0xcb06 ensena_casilla
+L 0xcb09 ensena_byte
+L 0xcb16 vram_escribe_hl Prepara la VRAM para escribir en HL
+L 0xcb1c vram_escribe_de Prepara la VRAM para escribir en DE
+L 0xcb29 vram_lee_hl Prepara la VRAM para leer en HL
+L 0xcb2f vram_lee_de Prepara la VRAM para leer en DE
+L 0xcb3a color_msx Pasa un color del Spectrum al MSX
+L 0xcb48 color_tabla
+D 0xcb69 0xcb71 colores_brillo Los ocho colores del Spectrum con brillo
+D 0xcb71 0xcb79 colores_sin_brillo Y sin el
+L 0xcb79 pon_colores B casillas de color A desde HL, contando como en el Spectrum
+L 0xcb97 pon_colores_byte
+L 0xcba3 borra_lienzo Deja el lienzo en blanco
+L 0xcbac borra_mitad_1
+L 0xcbb8 borra_mitad_2
+L 0xcbbf borra_columna Llena 88 bytes con DE, usando la pila
+B 0xcbf7 ----- correr el fondo -----
+B 0xcbf7 El fondo se pinta de ocho en ocho puntos y despues se corre el lienzo entero los que falten: de uno en uno o, con rrd y rld, de cuatro en cuatro.
+L 0xcbf7 corre_derecha_1 El lienzo, un punto a la derecha
+L 0xcc65 corre_izquierda_1 El lienzo, un punto a la izquierda
+L 0xccd3 corre_izquierda_4 El lienzo, cuatro puntos a la izquierda
+L 0xcd41 corre_derecha_4 El lienzo, cuatro puntos a la derecha. No la llama nadie: para 6 y 7 puntos se pinta el fondo ocho mas alla y se corre dos o uno
+B 0xcdaf ===== LETRAS, TECLAS Y FONDO =====
+L 0xcdaf pon_letra Pinta la letra A en el lienzo, en el cursor
+L 0xcdbb pon_letra_linea
+L 0xcdc7 busca_letra HL = el dibujo de la letra A
+L 0xcdd5 busca_sitio DE = el sitio del lienzo de la fila y la columna del cursor
+L 0xcdf1 busca_sitio_fin
+D 0xcdf5 0xcdfb teclas Las seis teclas: disparo 2, izquierda, derecha, abajo, arriba y disparo 1. De fabrica, 6, 7, 8, 9, 0 y ESPACIO, por ese orden
+L 0xcdfb lee_mandos E = lo pulsado en el teclado o en el mando, un bit por accion
+L 0xce08 lee_tecla
+L 0xce3d mira_esc Sin acarreo si se pulsa ESC
+L 0xce47 pausa STOP para el juego hasta otra tecla
+L 0xce57 pausa_fin
+L 0xce5d tecla Mira la tecla A: su fila por ocho mas su bit. Sin Z, pulsada
+L 0xce80 lee_joystick A = el mando, con un 1 en lo pulsado
+L 0xce96 pinta_fondo_zona Pinta el fondo por donde va el recorrido
+L 0xceb1 fondo_bloques
+L 0xced5 fondo_corre
+D 0xcee1 0xcee3 entrada_corre La entrada que toca de la tabla siguiente
+D 0xcee3 0xcef3 tabla_corre Lo que hay que correr con 0 a 7 puntos
+F 0xcee3 w8
+L 0xcef3 corre_2_puntos
+L 0xcef8 corre_3_puntos
+L 0xcefd corre_5_puntos
+L 0xcf00 corre_1_mas
+L 0xcf04 corre_6_puntos
+L 0xcf07 corre_7_puntos
+L 0xcf0a corre_nada
+L 0xcf0b pinta_bloque Pinta el bloque HL con la x DE por delante
+L 0xcf1c bloque_pieza
+L 0xcf36 bloque_pinta
+L 0xcf48 bloque_fin
+L 0xcf49 pinta_pieza Pinta el dibujo A del fondo, si se ve
+L 0xcf5c pieza_pinta
+B 0xcf61 ===== LAS TABLAS =====
+D 0xcf61 0xd0ed medidas_figuras Las 99 figuras: donde empieza (contando desde 0x6D6C), alto y columnas
+F 0xcf61 4
+D 0xd0ed 0xd20d medidas_fondo Los 72 dibujos del fondo, igual, contando desde 0x5EEC
+F 0xd0ed 4
+D 0xd20d 0xd21b tabla_mapas El fondo de las seis zonas; la septima palabra repite la primera
+F 0xd20d w7
+D 0xd21b 0xd229 tabla_listas Lo que sale en las seis zonas
+F 0xd21b w7
+D 0xd229 0xd245 lista_11 Fase 1, zona 1: un grupo por tramo; 0xFF, el final
+D 0xd245 0xd25e lista_12 Fase 1, zona 2
+D 0xd25e 0xd281 lista_21 Fase 2, zona 1
+D 0xd281 0xd29d lista_22 Fase 2, zona 2
+D 0xd29d 0xd2bd lista_31 Fase 3, zona 1
+D 0xd2bd 0xd2e0 lista_32 Fase 3, zona 2
+D 0xd2e0 0xd33e tabla_grupos Los 46 grupos
+F 0xd2e0 w8
+D 0xd33e 0xd450 grupos Parejas de formacion y x dentro del tramo; bit 7, sale por detras; un 0 lo cierra
+F 0xd33e 2
+D 0xd450 0xd4e0 tabla_formaciones Las 72 formaciones
+F 0xd450 w8
+D 0xd4e0 0xd629 formaciones Ternas de guion, x y altura; bit 7, sigue otra
+F 0xd4e0 3
+D 0xd629 0xd76f clases Las 81 clases: figura (bit 7, delante del coche), las dos conductas, aguante y dano, y el guion de explotar
+F 0xd629 2,4
+D 0xd76f 0xd8cd posturas Las 29 posturas del coche: la figura, la x y la altura de cada pieza
+F 0xd76f 2,12
+D 0xd8cd 0xd9cb tabla_guiones Los 127 guiones
+F 0xd8cd w8
+D 0xd9cb 0xe186 guiones Pasos de cuatro bytes: cuadros, figura, avance y subida
+F 0xd9cb 4
+D 0xe186 0xe1a8 bocas De donde sale la bala en cada direccion: figura, x, altura y guion
+F 0xe186 2,4
+D 0xe1a8 0xe1c9 mapa_11 El fondo de la fase 1, zona 1: un bloque por tramo
+D 0xe1c9 0xe1e8 mapa_12 Fase 1, zona 2
+D 0xe1e8 0xe212 mapa_21 Fase 2, zona 1
+D 0xe212 0xe233 mapa_22 Fase 2, zona 2
+D 0xe233 0xe25c mapa_31 Fase 3, zona 1
+D 0xe25c 0xe284 mapa_32 Fase 3, zona 2
+D 0xe284 0xe412 cajas_figuras La caja de choque de cada figura: x, altura, ancho y alto
+F 0xe284 2,4
+D 0xe412 0xe458 tabla_avisos Los 35 avisos y textos
+F 0xe412 w7
+D 0xe458 0xe5ab avisos Los 19 avisos del salpicadero. De ellos el juego solo pone 0x07, 0x0C y 0x0D
+D 0xe5ab 0xe8c1 fichas_enemigos Los textos de las once hojas del repaso
+D 0xe8c1 0xe948 t_mision El texto del final
+D 0xe948 0xe94a avisos_vacios Dos avisos vacios
+B 0xe94a ===== EL MENU =====
+L 0xe94a menu_principal Con 1 vuelve sin acarreo; con 2, con el; con 3 cambia las teclas
+L 0xe94d menu_espera
+L 0xe956 menu_mira_2
+L 0xe95c menu_mira_3
+L 0xe965 espera_tecla Espera una tecla; A, cual
+L 0xe972 espera_tecla_ya
+L 0xe975 pinta_menu Ensena el menu
+L 0xe97f redefine Pide las seis teclas
+L 0xe9b1 pide_tecla Pide la tecla de la accion HL
+L 0xe9c3 pide_tecla_otra
+L 0xe9da olvida_teclas Quita las seis teclas
+L 0xe9e5 tecla_repetida Con Z, esa tecla ya esta puesta
+D 0xe9f0 0xea0c t_pulsa Texto: PULSA UNA TECLA PARA:
+D 0xea0c 0xea3f t_acciones Textos: IZQUIERDA, DERECHA, ABAJO, ARRIBA, DISPARO 1 y DISPARO 2
+D 0xea3f 0xea8b t_menu Texto del menu: 1 - COMENZAR, 2 - CONTINUAR, 3 - REDEFINIR, STOP - PAUSA y ESC - MENU
+L 0xea8b suena_pendiente Pide el sonido que haya apuntado la vuelta
+L 0xea93 suena Pide el efecto A
+L 0xea96 psg_escribe Escribe E en el registro A del PSG
+L 0xea9c psg_lee Lee el registro A del PSG. No la llama nadie
+L 0xeaa1 nada_2 Un ret: aqui hubo algo
+L 0xeaa2 espera_segundo Espera 50 cuadros
+L 0xeaa4 espera_cuadros Espera A cuadros
+C 0xabee la letra
+C 0xabf0 un 0 cierra el texto
+C 0xabf2 el codigo de cambio de sitio
+C 0xabf6 al lienzo
+C 0xabfe la fila
+C 0xac00 la columna
+C 0xac0c la columna siguiente
+C 0xac0f 32 columnas
+C 0xac13 vuelve a la primera
+C 0xac15 y baja una fila
+C 0xac17 en la 10 se queda
+C 0xac24 si hay un aviso pasando, no: van en el mismo sitio
+C 0xac2a fila 20, columna 18, linea 4
+C 0xac2d de 0 a 63
+C 0xac31 ocho casillas
+C 0xac34 vacia
+C 0xac36 quedan ocho o mas?
+C 0xac3a llena
+C 0xac3e los que quedan
+C 0xac42 un punto mas, desde la izquierda
+C 0xac4a ninguno
+C 0xac5d ocho lineas iguales
+C 0xac61 el byte
+C 0xac68 DE, la letra
+C 0xac69 HL, la casilla
+C 0xac6a y pasa a la siguiente
+C 0xac73 al televisor
+C 0xad2c con el 0 de detras
+C 0xad35 10.000
+C 0xad3b 1.000
+C 0xad41 100
+C 0xad47 10
+C 0xad4d las unidades
+C 0xad4e a letra
+C 0xad52 y otro cero: los puntos se guardan entre diez
+C 0xad58 la cifra
+C 0xad59 una resta mas
+C 0xad5b ya no cabe
+C 0xad60 devuelve lo que sobra
+C 0xad61 a letra
+C 0xb136 once hojas
+C 0xb13c los del tipo 0 no puntuan
+C 0xb143 cuantos ha destruido
+C 0xb14d la hoja siguiente
+C 0xb152 el tipo siguiente
+C 0xb15c negro sobre blanco
+C 0xb166 0: el dibujo son varias figuras
+C 0xb16b donde esta su lista
+C 0xb190 PARCIAL empieza en 0
+C 0xb196 ha destruido alguno?
+C 0xb19a con 0, solo los dos rotulos
+C 0xb1a7 uno mas
+C 0xb1ab y al total
+C 0xb1b4 se ve subir
+C 0xb1c1 y una tecla
+C 0xb1c9 un 0: el final
+C 0xb1ce la figura siguiente, a cuatro bytes
+C 0xb1e5 el sonido 2
+C 0xb1f7 el sonido 1
+C 0xb530 los catorce, a cero
+C 0xb534 los tonos abiertos y el ruido cerrado
+C 0xb53f del 13 al 0
+C 0xb542 el numero del registro
+C 0xb551 ocho sitios
+C 0xb557 el sitio siguiente
+C 0xb563 libre
+C 0xb567 dos bytes antes de la lista: el numero lleva uno de mas, del inc a
+C 0xb56d los pasos que tiene; el bit 7, que es un tono
+C 0xb570 dos bytes por paso
+C 0xb574 sin el bit 7
+C 0xb576 el paso siguiente
+C 0xb577 era el ultimo?
+C 0xb57a libera el sitio
+C 0xb57e se guarda el paso
+C 0xb581 los dos bytes del paso
+C 0xb584 el bit 7, al acarreo
+C 0xb58a sin el, es un ruido
+C 0xb58c el volumen va en la mitad alta
+C 0xb593 ya hay otro mas fuerte en el canal C?
+C 0xb595 se queda el canal
+C 0xb596 la nota, en el canal C
+C 0xb59c el volumen va en la mitad baja
+C 0xb59e el del canal B
+C 0xb5a0 ya hay otro mas fuerte
+C 0xb5a3 el tono del ruido, y la nota
+C 0xb5a7 la nota: la mitad alta de los dos bytes
+C 0xb5b6 en el canal B
+C 0xb5ba 0x7F: solo ruido
+C 0xb5bc abiertos los tonos A y C, y el ruido B
+C 0xb5c0 y tambien el tono B
+C 0xb5c6 48 bytes antes de la tabla: las notas empiezan en la 24
+C 0xb5d1 A por dos
+C 0xb5d2 mas HL
+C 0xb5db el octavo se pierde
+C 0xb5e3 el que entra son dos bytes
+C 0xb5e7 0xFF: el primer sitio libre
+C 0xb5ea el siguiente
+C 0xb5ec dos bytes mas que correr
+C 0xb5f0 dos mas alla
+C 0xb5f4 corre los de delante; el nuevo queda el primero
+C 0xb679 y la pila en 0x5EEC
+C 0xb682 con acarreo, CONTINUAR: sigue lo que hubiera
+C 0xb687 GET READY
+C 0xb698 lo que sale en este tramo
+C 0xb69b los tiros
+C 0xb69e el mando
+C 0xb6a1 las cosas y sus choques
+C 0xb6a7 y ahora se pinta todo: el fondo
+C 0xb6aa las cosas de detras
+C 0xb6ad el jugador
+C 0xb6b0 los tiros
+C 0xb6b3 las cosas de delante
+C 0xb6b6 al televisor
+C 0xb6c8 ESC: al menu, con la partida como esta
+C 0xb6df aun esta explotando
+C 0xb6e5 una vida menos
+C 0xb6e6 era la ultima
+C 0xb6e8 desde el ultimo punto de salida
+C 0xb6ef la interrupcion, solo con el sonido
+C 0xb70a y una tecla
+C 0xb715 sin combustible
+C 0xb71b le queda energia
+C 0xb71d muerto
+C 0xb722 la explosion, 0x4F
+C 0xb727 ESTAS MUERTO
+C 0xb737 32 vueltas?
+C 0xb743 un punto menos
+C 0xb747 quedan 20?
+C 0xb74b FUEL ESCASO
+C 0xb754 los puntos, la fase y las vidas
+C 0xb764 la primera fase
+C 0xb769 la primera zona
+C 0xb771 el principio del recorrido
+C 0xb774 tres vidas
+C 0xb77d ninguna
+C 0xb780 lleno
+C 0xb785 llena
+C 0xb78a llenas
+C 0xb7af balas
+C 0xb7b8 empieza a 2
+C 0xb7bd en la x 40
+C 0xb7c3 en el suelo
+C 0xb7c8 el guion 1: quieto en el suelo
+C 0xb7cd coloca las piezas
+C 0xb7e4 dos zonas por fase
+C 0xb7ea dos bytes por zona
+C 0xb7ee la tabla de los fondos
+C 0xb7f2 la direccion del fondo
+C 0xb7f9 la tabla de las listas
+C 0xb809 el final
+C 0xb80d sin la marca de que ya salio
+C 0xb818 cuarenta tipos
+C 0xb820 0: balas
+C 0xb823 1: bolas
+C 0xb82f muerto, no hay mando
+C 0xb835 los seis, un bit por accion
+C 0xb840 sin direccion
+C 0xb842 desde 0
+C 0xb846 la torreta acaba de girar: nada mas
+C 0xb848 los mandos de la torreta suelta
+C 0xb855 en pleno salto, el coche no obedece
+C 0xb857 los mandos del coche
+C 0xb85f desde 0
+C 0xb864 por dos
+C 0xb867 a la rutina de esa direccion
+C 0xb86a un paso del coche y de sus piezas
+C 0xb876 lo que avanza en esta vuelta
+C 0xb87d el disparo 1
+C 0xb888 ya estaba apretado
+C 0xb88b una bala
+C 0xb895 el disparo 2
+C 0xb8a0 ya estaba apretado
+C 0xb8a8 suelta
+C 0xb8ab en el coche: la suelta
+C 0xb8b3 suelta: el coche tira una granada
+C 0xb8f3 sin acarreo: sube
+C 0xb8f6 con acarreo: baja
+C 0xb8f9 sin acarreo: a la derecha
+C 0xb8fc con acarreo: a la izquierda
+C 0xb906 entre 6
+C 0xb908 y 60
+C 0xb919 entre 20
+C 0xb91c y 200
+C 0xb92b el acarreo dice hacia donde
+C 0xb92c 8 puntos; no lo cambia nadie
+C 0xb931 al otro lado
+C 0xb947 su x, contada desde el coche
+C 0xb948 el coche la ha adelantado
+C 0xb94a ocho puntos a un lado
+C 0xb94f y ocho al otro
+C 0xb957 la altura, igual
+C 0xb965 se acopla
+C 0xb968 el coche acusa el golpe: guion 2
+C 0xb96d la carroceria, guion 0x11
+C 0xb976 y la torreta, guion 0x13: a la derecha
+C 0xb97b el sonido 0x1D
+C 0xb985 su x deja de contarse desde el coche
+C 0xb996 y su altura tambien
+C 0xb99f segun la velocidad
+C 0xb9a2 0x0C, 0x0D o 0x0E
+C 0xb9a4 el salto de salida
+C 0xb9ac el sonido 0x1C
+C 0xb9b2 un punto adelante
+C 0xb9b7 sin guion
+C 0xb9be ya va a la maxima
+C 0xb9c0 un punto mas
+C 0xb9c1 el guion 0x0A
+C 0xb9c5 cuatro puntos atras
+C 0xb9cf por debajo de 3 no se frena
+C 0xb9d3 un punto menos
+C 0xb9d4 el guion 0x0B
+C 0xb9e7 la x del coche en la pantalla, de 40
+C 0xb9ea a 100
+C 0xb9fd 0x04, 0x05 o 0x06
+C 0xba02 el sonido 0x16
+C 0xba08 el guion 3: en el sitio
+C 0xba16 1 da 0; de 2 a 5, 1; de 6 a 8, 2
+C 0xba18 entre cuatro
+C 0xba1f la direccion de cada mando
+C 0xba29 ya apuntaba alli: Z
+C 0xba30 suelta, a cualquier lado
+C 0xba32 en el coche, hacia abajo no
+C 0xba36 Z: como si ya apuntara
+C 0xba3c NZ: ha girado
+C 0xba41 A, con signo
+C 0xba49 IX = DE + A
+C 0xba4c negativo: por debajo
+C 0xba51 lo compara con DE, lo de antes
+C 0xba59 igual
+C 0xba5b mas: mira el maximo
+C 0xba5e menos: mira el minimo
+C 0xba68 lo que se ha pasado
+C 0xba6c se queda en el minimo
+C 0xba71 lo que se pasa del maximo
+C 0xba76 se queda en el maximo
+C 0xba7b no se ha pasado
+C 0xba7f en HL, lo que sobra
+C 0xba86 IX, a HL
+C 0xba8a con adc, para que ponga el signo
+C 0xba8d y vuelta a IX
+C 0xba92 IX, a HL
+C 0xba96 la resta
+C 0xba99 y vuelta a IX
+C 0xba9e IX, a HL
+C 0xbaa2 la resta
+C 0xbaa5 y vuelta a IX
+C 0xbaaa negativo: al minimo
+C 0xbaad ha subido o ha bajado?
+C 0xbab3 menos que C?
+C 0xbab6 el minimo
+C 0xbaba mas que B?
+C 0xbabd el maximo
+C 0xbac3 no quedan
+C 0xbac8 ya hay ocho tiros
+C 0xbacd la bola
+C 0xbad8 desde el coche
+C 0xbae2 a 20 de altura
+C 0xbae7 el guion 0x4B: sube y cae
+C 0xbaef una menos
+C 0xbaf3 el sonido 0x1B
+C 0xbafd no quedan
+C 0xbb02 ya hay ocho tiros
+C 0xbb08 sin direccion
+C 0xbb0a los datos de esa direccion
+C 0xbb0d cambia HL por IX
+C 0xbb19 una menos
+C 0xbb1d el sonido 0x0A
+C 0xbb27 la bola, que hace el doble de dano
+C 0xbb2b la bala de esa direccion
+C 0xbb33 la torreta mas la boca
+C 0xbb39 y lo mismo la altura
+C 0xbb40 suelta, ya esta en la pantalla
+C 0xbb42 si no, mas el coche
+C 0xbb55 se cuenta en el recorrido
+C 0xbb5d su guion
+C 0xbb69 ocho tiros
+C 0xbb71 libre
+C 0xbb73 un paso de su guion
+C 0xbb79 mas lo que corre el coche, menos uno
+C 0xbb84 la x, en el recorrido
+C 0xbb90 menos por donde va
+C 0xbb94 fuera de los 256 puntos de la ventana
+C 0xbb99 por encima de la linea 88
+C 0xbb9d libre
+C 0xbba3 el siguiente
+C 0xbbad los 16 primeros puntos de un tramo
+C 0xbbb0 ya ha pasado
+C 0xbbb4 el tramo: el byte alto
+C 0xbbba el grupo de ese tramo
+C 0xbbbc ya ha salido
+C 0xbbc1 se marca
+C 0xbbc6 es un 0?
+C 0xbbc8 no hay mas
+C 0xbbcc un tramo por delante
+C 0xbbcd bit 7: por detras
+C 0xbbd1 un tramo por detras
+C 0xbbd4 la formacion
+C 0xbbd7 en que punto del tramo
+C 0xbbd8 en el suelo
+C 0xbbdb una formacion entera
+C 0xbbe0 la siguiente
+C 0xbbf4 ya hay veinte
+C 0xbbfc para saber con quien vino
+C 0xbbff un hueco, hasta que su guion diga
+C 0xbc06 su altura mas la de la formacion
+C 0xbc0f su x mas la de la formacion
+C 0xbc1b el guion
+C 0xbc28 bit 7: detras va otra
+C 0xbc2f a tres bytes
+C 0xbc38 sin acarreo: han cabido todas
+C 0xbc46 veinte fichas
+C 0xbc4e libre
+C 0xbc50 un paso de su guion
+C 0xbc53 bit 7: el guion la convierte en otra cosa
+C 0xbc57 le pone los datos de esa clase
+C 0xbc5e muerto el jugador, no hace nada
+C 0xbc63 lo que le pasa cuando la tocan
+C 0xbc69 lo que suelta o manda
+C 0xbc77 lo que hay hasta la ventana
+C 0xbc7a 512 puntos por detras
+C 0xbc7e o 512 por delante
+C 0xbc85 o por encima de la linea 88
+C 0xbc89 libre
+C 0xbc8f la siguiente
+C 0xbc98 el numero de la clase
+C 0xbca6 detras del coche
+C 0xbcae delante
+C 0xbcc1 la mitad baja: la primera conducta
+C 0xbcc6 la mitad alta
+C 0xbccf la segunda, desde 0x10
+C 0xbcd8 la mitad baja: el aguante
+C 0xbcdd la mitad alta: el dano
+C 0xbd02 libre?
+C 0xbd04 si
+C 0xbd06 la siguiente
+C 0xbd09 no queda ninguna
+C 0xbd10 menos uno, que lo pone a mano
+C 0xbd18 menos uno
+C 0xbd1e ceros
+C 0xbd20 hasta el final
+C 0xbd24 los seis mandos
+C 0xbd26 nada pulsado
+C 0xbd28 las cuatro direcciones
+C 0xbd33 el disparo 2
+C 0xbd37 al bit 5
+C 0xbd39 el disparo 1
+C 0xbd3d al bit 4
+C 0xbd5d negativo?
+C 0xbd63 el signo
+C 0xbd67 el complemento
+C 0xbd6d mas uno
+C 0xbd87 tiene guion
+C 0xbd8d en el suelo y sin guion: nada
+C 0xbd8f sin guion y en el aire: cae cuatro puntos
+C 0xbd96 la misma postura
+C 0xbd9b una postura nueva
+C 0xbda5 lo que sube
+C 0xbda6 entre 0 y 40
+C 0xbdb3 no retrocede
+C 0xbdb6 retrocede: a la velocidad minima
+C 0xbdc1 lo que avanza
+C 0xbdc2 la x, entre 40
+C 0xbdc5 y 100
+C 0xbdd1 lo que se ha pasado
+C 0xbdd8 lo corre el fondo
+C 0xbe00 suelta, va por su cuenta
+C 0xbe0b sin guion
+C 0xbe0e la misma figura
+C 0xbe10 0x80 o mas no es una direccion
+C 0xbe19 lo que sube su guion
+C 0xbe1e lo que avanza
+C 0xbe22 los doce bytes de esa postura
+C 0xbe28 la rueda de detras
+C 0xbe2f la de delante
+C 0xbe36 la carroceria
+C 0xbe3d el asiento de la torreta
+C 0xbe48 suelta, no va con el coche
+C 0xbe4a al mismo sitio que su asiento
+C 0xbe57 la misma figura
+C 0xbe5a bit 7: es un guion
+C 0xbe5e sin el bit
+C 0xbe6a su x
+C 0xbe73 su altura
+C 0xbe7c no tiene guion
+C 0xbe7f la misma figura
+C 0xbe81 0x7F: desaparece
+C 0xbe91 lo que avanza
+C 0xbe9c guarda A
+C 0xbea0 lo que sube
+C 0xbea7 no ha bajado del suelo
+C 0xbeaa se queda en el
+C 0xbeb9 el guion A
+C 0xbec3 bit 7: sigue en ese otro
+C 0xbec7 los cuadros
+C 0xbed0 ya tiene figura
+C 0xbed2 un hueco: la figura 0x1D no pinta nada
+C 0xbedd por si no hay guion
+C 0xbee2 no lo hay
+C 0xbeea IY, el paso
+C 0xbef7 los cuadros del paso
+C 0xbef9 es el primero?
+C 0xbeff si: la figura nueva
+C 0xbf05 aun le quedan
+C 0xbf07 un salto a otro guion
+C 0xbf0d bit 6: hasta tocar el suelo
+C 0xbf17 donde va a quedar
+C 0xbf19 en el suelo: acaba
+C 0xbf1b por debajo: acaba
+C 0xbf1e si no, otra vez el mismo paso
+C 0xbf29 el paso siguiente
+C 0xbf32 con acarreo: hay guion
+C 0xbf3e lo que hay que restarle a cada x
+C 0xbf43 ocho tiros
+C 0xbf49 libre
+C 0xbf4f el siguiente
+C 0xbf58 las que no llevan la marca
+C 0xbf5c las que la llevan
+C 0xbf68 lo que hay que restarle a cada x
+C 0xbf6d veinte cosas
+C 0xbf73 libre
+C 0xbf79 le toca a la otra pasada
+C 0xbf7f la siguiente
+C 0xbf96 suelta, se pinta la ultima
+C 0xbf98 acoplada: detras de la carroceria
+C 0xbf9f la carroceria
+C 0xbfa6 la rueda de detras
+C 0xbfad la de delante
+C 0xbfba suelta: por delante de todo
+C 0xbfcc la x de la pieza mas la que viene
+C 0xbfd1 y la altura
+C 0xbff4 sin figura
+C 0xbffc su dibujo
+C 0xbfff el alto
+C 0xc00c la entrada de esa figura
+C 0xc00f la x
+C 0xc014 la altura
+C 0xc017 el ancho
+C 0xc01a el alto
+C 0xc028 desde aqui se cuentan las figuras
+C 0xc037 y los dibujos del fondo desde aqui
+C 0xc03f los numeros empiezan en el 1
+C 0xc046 cuatro bytes por entrada
+C 0xc04c el alto
+C 0xc04f las columnas
+C 0xc052 donde empieza
+C 0xc07b dos bytes por entrada
+C 0xc07e lo que hay en ella
+C 0xc0a4 lo que mide cada registro
+C 0xc0aa el primero
+C 0xc0af el 0 y el 1 son el primero
+C 0xc0b4 uno mas alla
+C 0xc0c3 ninguno
+C 0xc0c7 ocho tiros
+C 0xc0d0 libre
+C 0xc0d2 la bola?
+C 0xc0d6 de la 0x17 en adelante ya no son balas
+C 0xc0da su caja
+C 0xc0e0 toca?
+C 0xc0e9 la bola manda sobre las balas
+C 0xc0f0 la bala que va a la derecha
+C 0xc0f4 la que va abajo
+C 0xc0f8 o abajo a la derecha: esas no se cambian por otra
+C 0xc100 el tiro se deshace
+C 0xc107 el siguiente
+C 0xc115 ha dado alguno?
+C 0xc118 si: con acarreo
+C 0xc11c la rueda de detras
+C 0xc121 la de delante
+C 0xc126 la carroceria
+C 0xc12f la torreta suelta no es del coche
+C 0xc131 y la torreta
+C 0xc15e suelta, su x ya es la de la pantalla
+C 0xc16b mas el sitio del coche
+C 0xc171 y su altura
+C 0xc17b en el recorrido
+C 0xc180 con la caja del que mira
+C 0xc192 el otro esta por debajo
+C 0xc19a el otro esta por encima
+C 0xc1a8 el otro esta a la izquierda
+C 0xc1b6 el otro esta a la derecha
+C 0xc1b8 con acarreo: se tocan
+C 0xc1cd la altura de la caja mas la suya
+C 0xc1d3 mas el alto
+C 0xc1dd la x de la caja mas la suya
+C 0xc1e6 mas el ancho
+C 0xc1f2 hay 32
+C 0xc200 dos bytes por conducta
+C 0xc205 a la suya
+C 0xc254 lo mira, pero no hace nada con ello
+C 0xc25c no la pisa
+C 0xc261 el guion 4: salta por los aires
+C 0xc26d no la toca
+C 0xc272 el sonido 3
+C 0xc27a 1: la caja de las bolas
+C 0xc283 2: la caja de las balas
+C 0xc28c 3: la granada
+C 0xc290 diez
+C 0xc297 4: el rayo
+C 0xc29b media energia
+C 0xc2a2 5: EXTRA
+C 0xc2a6 5.000, que son 50.000
+C 0xc2ae 6: el corazon
+C 0xc2b5 VIDA EXTRA
+C 0xc2c0 con la torreta suelta no se coge
+C 0xc2c8 no lo toca
+C 0xc2cd el sonido 3
+C 0xc2d5 7: el barril
+C 0xc2d9 15 de combustible
+C 0xc2e0 8: el bidon
+C 0xc2e4 45 de combustible
+C 0xc2eb 9: los misiles
+C 0xc2ef 64 balas
+C 0xc301 la bola
+C 0xc305 la bala que va a la derecha
+C 0xc309 la que va abajo
+C 0xc30d la que va abajo a la derecha; con las demas no le pasa nada
+C 0xc319 no toca al coche
+C 0xc321 su ancho
+C 0xc327 y cuatro puntos mas
+C 0xc333 donde esta el coche
+C 0xc335 pegada justo detras
+C 0xc34a destruida: con ella, las demas
+C 0xc34f no toca al coche
+C 0xc354 al chocar tambien se gasta ella
+C 0xc365 destruido
+C 0xc36a no lo toca la rueda
+C 0xc36f el guion 0x22: el obstaculo sale empujado hacia delante
+C 0xc377 7, 8 o 9: el coche retrocede
+C 0xc37c el sonido 8
+C 0xc38b ningun tiro
+C 0xc38f el tiro se lo lleva el ultimo de los que salieron con el
+C 0xc39d los tiros se deshacen y nada mas
+C 0xc3ab 7, 8 o 9: el coche retrocede
+C 0xc3b0 el sonido 8
+C 0xc3cc se gasta ella
+C 0xc3e2 ya se ve
+C 0xc3e6 por detras
+C 0xc3e8 por delante
+C 0xc3f5 la bala que baja a la izquierda
+C 0xc3fb la que cae recta
+C 0xc401 la que baja a la derecha
+C 0xc411 el fuego
+C 0xc417 la bomba
+C 0xc41d la formacion 0x78, que no existe
+C 0xc42e donde esta la cosa
+C 0xc431 el sonido 6
+C 0xc43a aun no ha llegado al borde izquierdo
+C 0xc43c para que no se repita
+C 0xc442 la zona siguiente
+C 0xc443 desde el principio
+C 0xc456 aun no
+C 0xc45b lo recorrido
+C 0xc465 aun no
+C 0xc46a FASE n COMPLETA
+C 0xc470 la fase siguiente
+C 0xc474 la primera zona
+C 0xc482 la interrupcion, solo con el sonido
+C 0xc484 las once hojas
+C 0xc48a era la tercera?
+C 0xc48c si
+C 0xc48e si no, a la siguiente
+C 0xc498 el texto del final
+C 0xc4a3 cien cuadros
+C 0xc4a8 y una tecla
+C 0xc4ab al menu
+C 0xc4b9 lo que le falta
+C 0xc4bd mas de 256 puntos
+C 0xc4c0 menos de 15?
+C 0xc4c6 la de su figura
+C 0xc4d0 y el jugador, la suya
+C 0xc4d7 le queda algo
+C 0xc4d9 por debajo de 0 no baja
+C 0xc4e1 no le han dado
+C 0xc4e6 la bola
+C 0xc4ea la bola quita dos
+C 0xc4ef y la bala, uno
+C 0xc4f6 no la toca
+C 0xc4fd en el coche no pasa nada
+C 0xc50a a que lado de la x 100
+C 0xc50f el guion 0x1F: hacia la izquierda, dando vueltas
+C 0xc513 el 0x20: hacia la izquierda, sube y cae
+C 0xc51d con acarreo: la ha golpeado
+C 0xc521 la formacion
+C 0xc528 veinte fichas
+C 0xc52f libre
+C 0xc535 vino con otra
+C 0xc53a la siguiente
+C 0xc548 se empieza por el final
+C 0xc551 la de antes
+C 0xc558 libre
+C 0xc55e es esta
+C 0xc567 ya no le quedaba
+C 0xc56e aun le queda
+C 0xc573 con acarreo: destruida
+C 0xc575 tiene guion para explotar?
+C 0xc57b no: es indestructible
+C 0xc57e ya no hace nada
+C 0xc586 el sonido 0x15
+C 0xc58e para el repaso
+C 0xc597 y ya no se la puede destruir mas
+C 0xc59e hasta 63
+C 0xc5a5 hasta 255
+C 0xc5ac hasta 127
+C 0xc5b3 hasta 127
+C 0xc5bb se pasa de 255
+C 0xc5bd se pasa del maximo?
+C 0xc5c0 el maximo
+C 0xc5c7 65.000, que son 650.000
+C 0xc5cd no caben: no se suman
+C 0xc5d6 la misma cuenta para la vida extra; siempre vale lo mismo que la otra
+C 0xc5e4 aun no llega a 650.000
+C 0xc5ec nueve como mucho
+C 0xc5ee ya las tiene
+C 0xc60b VIDAS
+C 0xc614 a letra
+C 0xc61f el sonido 1
+C 0xc62e FASE
+C 0xc637 de 1 a 3
+C 0xc641 ZONA
+C 0xc64a 1 o 2
+C 0xc654 COMPLETA
+C 0xc65f su tipo
+C 0xc663 su cuenta
+C 0xc666 uno mas
+C 0xc669 en 255 se queda
+C 0xc674 los dos regresos
+C 0xc676 la pila, debajo del juego
+C 0xc67b siempre a 0x0038
+C 0xc67d un jp
+C 0xc68c el estado del VDP
+C 0xc68f no ha sido el
+C 0xc69c un cuadro mas
+C 0xc6a7 ahora no se ensena nada
+C 0xc6a9 las flechas
+C 0xc6ac el aviso
+C 0xc6c1 un 0: un aviso vacio
+C 0xc6d4 ya esta encendida
+C 0xc6d6 64 cuadros
+C 0xc6e0 ya esta encendida
+C 0xc6e2 64 cuadros
+C 0xc6ec ya hay otro
+C 0xc6f3 que la interrupcion no lo toque mientras cambia el puntero
+C 0xc6fd ya puede empezar
+C 0xc70b un cuadro menos
+C 0xc70f fila 14, columna 25
+C 0xc71b un cuadro menos
+C 0xc71f fila 14, columna 2
+C 0xc727 cada ocho cuadros
+C 0xc72c rojo o blanco, por turnos
+C 0xc72e rojo
+C 0xc732 blanco
+C 0xc734 cinco casillas
+C 0xc73e no hay aviso
+C 0xc743 lo que toca
+C 0xc745 no es el final
+C 0xc756 ya puede salir otra letra
+C 0xc758 un cuadro menos
+C 0xc761 el codigo 3: esperar
+C 0xc765 cuantos segundos
+C 0xc76b por dos
+C 0xc76f por 16
+C 0xc771 por 32
+C 0xc775 50 cuadros por segundo
+C 0xc77e el codigo 4
+C 0xc782 se salta su numero y no hace nada
+C 0xc785 el codigo 0x0C: limpiar
+C 0xc791 tres cuadros hasta la siguiente
+C 0xc79e diez casillas
+C 0xc7a0 espacios
+C 0xc7b2 las letras empiezan en la @
+C 0xc7b4 las cifras y los signos no tienen dibujo
+C 0xc7b6 hasta la [
+C 0xc7ba un espacio
+C 0xc7bf por 14
+C 0xc7cc fila 20, columna 17, linea 1
+C 0xc7cf catorce lineas
+C 0xc7d4 nueve casillas
+C 0xc7db la de la derecha
+C 0xc7e2 dos cambios que no hacen nada: tiempo para el VDP
+C 0xc7e5 y la de antes
+C 0xc7ec la corre a la izquierda
+C 0xc7f5 la linea nueva de la letra, en la ultima
+C 0xc807 la linea siguiente
+C 0xc809 aun en la misma casilla
+C 0xc80d al principio de la casilla
+C 0xc810 y una fila mas abajo
+C 0xc815 el dibujo de las balas
+C 0xc81b el de las bolas
+C 0xc81e fila 20, columna 2, linea 2
+C 0xc821 ocho lineas
+C 0xc823 tres casillas
+C 0xc830 la casilla de al lado
+C 0xc83b la linea de abajo
+C 0xc846 de 0 a 63, como el combustible
+C 0xc848 fila 15, columna 17, linea 5
+C 0xc850 fila 15, columna 21, linea 5
+C 0xc855 de 0 a 15
+C 0xc85c cuanto mas vacio, mas arriba empieza en el dibujo
+C 0xc867 21 lineas
+C 0xc869 dos casillas
+C 0xc872 ocho lineas
+C 0xc883 la casilla de al lado
+C 0xc88b la linea siguiente
+C 0xc891 al principio de la casilla
+C 0xc894 y una fila mas abajo
+C 0xc896 con brillo, papel 0 y tinta 7
+C 0xc89a papel 7 y tinta 0
+C 0xc89c fila 1, columna 1
+C 0xc89f once filas
+C 0xc8a1 de treinta casillas
+C 0xc8a6 la fila siguiente
+C 0xc8b3 las rutinas 0 a 7
+C 0xc8b7 las rutinas 8 a 15
+C 0xc8c2 el bit 3
+C 0xc8c5 los puntos que se corre
+C 0xc8cc x negativa
+C 0xc8cf x de 256 o mas: no se ve
+C 0xc8d7 el alto, el menor de los dos
+C 0xc8dc entre ocho: la columna
+C 0xc8f5 con mascara, el doble de bytes
+C 0xc8fa empieza dentro de las 88 lineas
+C 0xc900 toda por debajo
+C 0xc903 desde la linea 0
+C 0xc906 las lineas que se ven
+C 0xc909 lo que se salta del dibujo
+C 0xc912 se salta esas lineas
+C 0xc919 se sale por arriba?
+C 0xc91d lo que sobra
+C 0xc91f se le quita
+C 0xc922 menos de 32: dentro
+C 0xc926 columna negativa: las que se ven
+C 0xc927 ninguna
+C 0xc92f las que se salta
+C 0xc937 una columna del dibujo menos
+C 0xc93f de la 16 en adelante
+C 0xc945 en la otra mitad del lienzo
+C 0xc948 la pagina de esa columna
+C 0xc94b la rutina que corre esos puntos
+C 0xc96a la pila lee el dibujo
+C 0xc96f a ella
+C 0xc970 la pila, a su sitio
+C 0xc97b la columna siguiente del dibujo
+C 0xc980 no quedan
+C 0xc982 y la del lienzo
+C 0xc985 ya era la otra mitad: fuera de la ventana
+C 0xc989 de la columna 15 a la 16
+C 0xc9b8 donde esta el dibujo
+C 0xc9bc la columna entera
+C 0xc9c2 L, la tinta; H, la mascara
+C 0xc9c3 lo que se deja del fondo
+C 0xc9c4 mas la tinta
+C 0xc9c6 la linea de arriba
+C 0xc9cc las lineas
+C 0xc9cd a donde vuelve en cada una
+C 0xc9d2 lo que se sale por la derecha: mascara y tinta
+C 0xc9d5 L, la tinta; H, la mascara
+C 0xc9d6 por la izquierda entra fondo
+C 0xc9d7 la mascara, un punto
+C 0xc9db la tinta, un punto
+C 0xc9e3 a donde vuelve en cada linea
+C 0xc9ec por la izquierda entra fondo
+C 0xc9ed la mascara, dos puntos
+C 0xc9f5 la tinta, dos puntos
+C 0xca01 a donde vuelve en cada linea
+C 0xca0a por la izquierda entra fondo
+C 0xca0b la mascara, tres puntos
+C 0xca16 la tinta, tres puntos
+C 0xca26 a donde vuelve en cada linea
+C 0xca2b lo que se sale por la izquierda
+C 0xca2e C, la tinta; B, la mascara
+C 0xca30 la mascara, un punto a la izquierda
+C 0xca34 y la tinta
+C 0xca3c a donde vuelve en cada linea
+C 0xca46 la mascara, dos puntos
+C 0xca4e y la tinta
+C 0xca5a a donde vuelve en cada linea
+C 0xca64 la mascara, tres puntos
+C 0xca6f y la tinta
+C 0xca7f a donde vuelve en cada linea
+C 0xca89 la mascara, cuatro puntos
+C 0xca97 y la tinta
+C 0xcaaa el byte de esta columna
+C 0xcaad la columna siguiente
+C 0xcab2 era la ultima
+C 0xcab6 guarda el sitio
+C 0xcab8 a la otra mitad del lienzo
+C 0xcabd el byte que se sale
+C 0xcac6 el byte que se sale
+C 0xcaca la linea de arriba
+C 0xcacc una linea menos
+C 0xcacf y a la misma rutina
+C 0xcad7 fila 1, columna 1
+C 0xcada la linea de arriba de la columna 1
+C 0xcadd once filas
+C 0xcae3 ocho lineas mas abajo
+C 0xcae9 la fila siguiente de la VRAM
+C 0xcafb las columnas 1 a 15
+C 0xcaff la otra mitad
+C 0xcb04 quince casillas
+C 0xcb0c tiempo para el VDP
+C 0xcb0d la linea de abajo es el byte anterior
+C 0xcb11 la columna siguiente
+C 0xcb1e el byte bajo
+C 0xcb23 el bit 6: para escribir
+C 0xcb31 el byte bajo
+C 0xcb34 sin el bit 6: para leer
+C 0xcb3e con brillo?
+C 0xcb40 los colores sin brillo
+C 0xcb45 y con el
+C 0xcb48 la tinta
+C 0xcb4f su color de MSX
+C 0xcb51 el papel
+C 0xcb5b su color de MSX
+C 0xcb5c la tinta, a la mitad alta
+C 0xcb64 y el papel, a la baja
+C 0xcb7d los colores del Spectrum empezaban aqui
+C 0xcb83 ocho bytes por casilla
+C 0xcb86 los colores del MSX
+C 0xcb8a ocho lineas por casilla
+C 0xcb99 tiempo para el VDP
+C 0xcba3 papel
+C 0xcba6 de la columna 15 a la 0
+C 0xcba8 la segunda mitad
+C 0xcbb4 y la primera
+C 0xcbc4 desde el final de la columna
+C 0xcbc5 88 bytes de dos en dos: 44 veces
+C 0xcbf1 la pila, a su sitio
+C 0xcbf7 la linea de abajo
+C 0xcbf9 88 lineas
+C 0xcbfb la primera columna
+C 0xcbfd por la izquierda entra papel
+C 0xcc61 la linea de arriba
+C 0xcc65 la linea de abajo
+C 0xcc67 88 lineas
+C 0xcc69 la ultima columna
+C 0xccd3 la linea de abajo
+C 0xccd5 88 lineas
+C 0xccd7 la ultima columna
+C 0xcd41 la linea de abajo
+C 0xcd43 88 lineas
+C 0xcd45 la primera columna
+C 0xcdb9 ocho lineas
+C 0xcdbd encima de lo que haya
+C 0xcdbe hacia abajo
+C 0xcdc8 ocho bytes por letra
+C 0xcdcd aqui estaria el caracter 0
+C 0xcdd9 la fila 0 es la de arriba
+C 0xcddc por debajo de la 10 no hay
+C 0xcddf ocho lineas por fila
+C 0xcde5 la linea de arriba de la casilla
+C 0xcde9 la segunda mitad?
+C 0xcdef en 0x80
+C 0xcdf1 la pagina de esa columna
+C 0xce06 seis teclas
+C 0xce0d esa tecla
+C 0xce12 pulsada
+C 0xce13 un bit mas
+C 0xce17 y el mando
+C 0xce1a sus seis lineas
+C 0xce1d arriba
+C 0xce1f a L
+C 0xce21 abajo
+C 0xce25 izquierda
+C 0xce28 derecha
+C 0xce2b abajo
+C 0xce2e arriba
+C 0xce31 el boton A, al disparo 1
+C 0xce34 y el boton B, tambien; arriba ha quedado ademas en el bit 5, el del disparo 2
+C 0xce35 mas las teclas
+C 0xce3d fila 7, bit 2: ESC
+C 0xce45 sin pulsar: con acarreo
+C 0xce47 los avisos se paran
+C 0xce4b fila 7, bit 4: STOP
+C 0xce50 suelta: sigue el juego
+C 0xce52 cualquier tecla
+C 0xce5f la fila, en los bits 3 a 6
+C 0xce69 el bit
+C 0xce6e un 1 que se va corriendo
+C 0xce75 lo demas del puerto, igual
+C 0xce7c un 1, pulsada
+C 0xce80 el mezclador
+C 0xce86 los puertos: el A de lectura
+C 0xce8c el registro del mando
+C 0xce92 un 1, pulsado
+C 0xce9b los puntos que faltan para ocho
+C 0xcea0 por dos
+C 0xcea5 para despues
+C 0xceab con 6 o 7
+C 0xceaf se pinta ocho puntos mas alla y se corre al reves
+C 0xceb2 de ocho en ocho
+C 0xceb8 el tramo
+C 0xcebe su bloque
+C 0xcec2 esta justo en el borde: basta un bloque
+C 0xcec5 el primero empieza a la izquierda de la ventana
+C 0xcecc el bloque de la izquierda
+C 0xced0 lo que falta hasta el siguiente
+C 0xced4 el bloque de la derecha
+C 0xcedd corre el lienzo lo que falte
+C 0xcf0b el numero del bloque
+C 0xcf12 se cuenta desde la propia tabla
+C 0xcf16 el bucle empieza por sumar
+C 0xcf1c la pieza siguiente
+C 0xcf22 un 0: no hay mas
+C 0xcf28 su x
+C 0xcf30 dentro
+C 0xcf33 fuera por la derecha: las demas tambien
+C 0xcf38 su altura
+C 0xcf3b su dibujo
+C 0xcf4e no empieza por la izquierda
+C 0xcf51 el ancho, en puntos
+C 0xcf5a acaba antes de la ventana
+C 0xe950 la tecla 1
+C 0xe954 COMENZAR
+C 0xe956 la tecla 2
+C 0xe95a CONTINUAR
+C 0xe95c la tecla 3
+C 0xe95e otra vez
+C 0xe965 ochenta teclas
+C 0xe96c pulsada
+C 0xe972 cual
+C 0xe988 las cinco primeras
+C 0xe9aa y el disparo 2
+C 0xe9cd ya la tiene otra
+C 0xe9cf la guarda
+C 0xe9d4 el sonido 1
+C 0xe9da las seis
+C 0xe9df 0xFF, sin tecla
+C 0xea90 ninguno
+C 0xea91 y ya no
+C 0xea96 el registro
+C 0xea98 y el valor
+C 0xea9c el registro
+C 0xea9e lo que tiene
+C 0xeaa2 50
+C 0xeaa7 la cuenta, a cero
+C 0xeaaa la interrupcion la sube
+C 0xabeb prepara la interrupcion y va al menu
+C 0xabf9 pasa a la columna siguiente, y a la otra fila si se acaba
+C 0xac02 guarda la fila donde se escribe (0 a 10); en 0xA90D, la columna
+C 0xac08 la fila donde se escribe (0 a 10); en 0xA90D, la columna
+C 0xac1c guarda la fila donde se escribe (0 a 10); en 0xA90D, la columna
+C 0xac21 1: hay un aviso pasando
+C 0xac27 la energia: 0 a 255
+C 0xac4c llena una casilla de la VRAM con el byte C
+C 0xac70 escribe los textos de HL hasta un 0
+C 0xac77 un ret
+C 0xac7a los colores de la ventana
+C 0xac7d deja el lienzo en blanco
+C 0xac80 lleva el lienzo a la ventana
+C 0xad26 pasa HL a cinco cifras en 0xAD1F
+C 0xad29 las cinco cifras de un numero
+C 0xad32 las cinco cifras de un numero
+C 0xad38 las veces que cabe DE en HL
+C 0xad3e las veces que cabe DE en HL
+C 0xad44 las veces que cabe DE en HL
+C 0xad4a las veces que cabe DE en HL
+C 0xb138 las once hojas del repaso
+C 0xb146 una hoja
+C 0xb159 la ventana en negro y el lienzo vacio
+C 0xb163 la figura; 0, lleva una lista
+C 0xb16e y byte alto
+C 0xb174 pinta las figuras de una lista
+C 0xb17b pinta la figura de IX en su sitio
+C 0xb17e su texto
+C 0xb181 HL = el aviso A
+C 0xb184 escribe los textos de HL hasta un 0
+C 0xb18a los puntos de cada uno
+C 0xb18d y byte alto
+C 0xb193 guarda los puntos de lo que se esta repasando
+C 0xb198 suma de uno en uno
+C 0xb19d escribe TOTAL y los puntos
+C 0xb1a4 los puntos de lo que se esta repasando
+C 0xb1a8 guarda los puntos de lo que se esta repasando
+C 0xb1ae escribe PARCIAL y lo que se lleva sumado
+C 0xb1b1 escribe TOTAL y los puntos
+C 0xb1bb lleva el lienzo a la ventana
+C 0xb1be espera 50 cuadros
+C 0xb1c5 la figura; 0, el final
+C 0xb1cb pinta la figura de IX en su sitio
+C 0xb1dc escribe los textos de HL hasta un 0
+C 0xb1df los puntos de lo que se esta repasando
+C 0xb1e2 escribe HL en cinco cifras y un 0 detras
+C 0xb1e7 pide el efecto A
+C 0xb1ee escribe los textos de HL hasta un 0
+C 0xb1f1 los puntos, de diez en diez
+C 0xb1f4 escribe HL en cinco cifras y un 0 detras
+C 0xb1f9 pide el efecto A
+C 0xb527 los registros del PSG preparados
+C 0xb532 copia 13 bytes
+C 0xb536 guarda el mezclador del PSG
+C 0xb539 repasa los ocho sitios de efectos
+C 0xb53c el ultimo registro preparado
+C 0xb546 escribe E en el registro A del PSG
+C 0xb54d los efectos que estan sonando: 8 parejas de numero y paso
+C 0xb554 un paso de un efecto
+C 0xb55f el numero del efecto; 0xFF, hueco libre
+C 0xb564 por que paso va
+C 0xb56a HL = la palabra A de la tabla HL
+C 0xb587 el volumen del canal C
+C 0xb5b3 los dos bytes que da el PSG para la nota A
+C 0xb5c2 guarda el mezclador del PSG
+C 0xb5c9 HL = HL + 2 x A
+C 0xb5d8 guarda el efecto que se pide
+C 0xb5dd guarda el hueco del ultimo efecto
+C 0xb5e0 los efectos que estan sonando: 8 parejas de numero y paso
+C 0xb67c pone la partida a cero y prepara la pantalla
+C 0xb67f con 1 vuelve sin acarreo
+C 0xb684 pone la partida a cero y prepara la pantalla
+C 0xb689 HL = el aviso A
+C 0xb68c pone el aviso HL, si no hay otro
+C 0xb68f FASE, ZONA y VIDAS, y espera una tecla
+C 0xb695 guarda 1: la interrupcion atiende los avisos y las luces
+C 0xb6a4 deja el lienzo en blanco
+C 0xb6b9 pide el sonido que haya apuntado la vuelta
+C 0xb6bc pinta la barra de energia en la pantalla del salpicadero
+C 0xb6bf el deposito de las balas
+C 0xb6c2 el del combustible
+C 0xb6c5 sin acarreo si se pulsa ESC
+C 0xb6ca STOP para el juego hasta otra tecla
+C 0xb6cd 1: el jugador ha muerto
+C 0xb6d3 mira si se ha acabado la energia o el combustible
+C 0xb6d8 la ficha del coche
+C 0xb6e2 las vidas
+C 0xb6f2 ensena GAME OVER y espera una tecla
+C 0xb6f5 nada
+C 0xb6fb un ret
+C 0xb6fe la ventana en negro y el lienzo vacio
+C 0xb704 escribe los textos de HL y ensena el lienzo
+C 0xb707 espera 50 cuadros
+C 0xb70e gasta un punto de combustible cada 32 vueltas
+C 0xb711 el combustible: 0 a 63
+C 0xb717 la energia: 0 a 255
+C 0xb71f guarda 1: el jugador ha muerto
+C 0xb724 pone el guion A al coche
+C 0xb729 HL = el aviso A
+C 0xb72c pone el aviso HL, si no hay otro
+C 0xb730 vueltas para gastar un punto de combustible
+C 0xb734 guarda vueltas para gastar un punto de combustible
+C 0xb73d guarda vueltas para gastar un punto de combustible
+C 0xb740 el combustible: 0 a 63
+C 0xb744 guarda el combustible: 0 a 63
+C 0xb74d HL = el aviso A
+C 0xb750 pone el aviso HL, si no hay otro
+C 0xb757 pinta la municion, la energia, las balas y el combustible
+C 0xb75e guarda los puntos, de diez en diez
+C 0xb761 guarda los puntos que cuentan para la vida extra
+C 0xb766 guarda la fase: 0, 1 o 2
+C 0xb76b guarda la zona: 0 o 1
+C 0xb776 guarda las vidas
+C 0xb77a guarda 1: la interrupcion atiende los avisos y las luces
+C 0xb782 guarda el combustible: 0 a 63
+C 0xb787 guarda la energia: 0 a 255
+C 0xb78c guarda las balas: 0 a 127
+C 0xb78f pone a cero la cuenta de lo destruido
+C 0xb793 guarda 1: la interrupcion atiende los avisos y las luces
+C 0xb796 un ret
+C 0xb799 deja los avisos y las flechas en su sitio
+C 0xb79c donde estan el fondo y la lista de la zona
+C 0xb79f vacia los ocho tiros
+C 0xb7a2 vacia las veinte fichas
+C 0xb7a5 marca como pendiente todo lo que sale en la zona
+C 0xb7a9 guarda 1: la torreta va suelta
+C 0xb7ac guarda 1: el jugador ha muerto
+C 0xb7b2 el punto del recorrido donde se empieza
+C 0xb7b5 guarda por donde va el recorrido, en puntos
+C 0xb7ba guarda la velocidad del coche: 1 a 8
+C 0xb7c0 guarda la x del coche
+C 0xb7c5 guarda la altura del coche
+C 0xb7ca pone el guion A al coche
+C 0xb7d0 pinta la municion, la energia, las balas y el combustible
+C 0xb7d4 pinta en el salpicadero la municion que lleva la torreta
+C 0xb7d7 pinta la barra de energia en la pantalla del salpicadero
+C 0xb7da el deposito de las balas
+C 0xb7dd el del combustible
+C 0xb7e1 la fase: 0, 1 o 2
+C 0xb7e6 la zona: 0 o 1
+C 0xb7f6 guarda donde empieza el fondo de la zona
+C 0xb801 guarda donde empieza la lista de lo que sale en la zona
+C 0xb805 donde empieza la lista de lo que sale en la zona
+C 0xb815 lo destruido de cada tipo
+C 0xb825 guarda la municion de la torreta: 0, balas; 1, bolas que hacen el doble de dano
+C 0xb828 pinta en el salpicadero la municion que lleva la torreta
+C 0xb838 de un bit por tecla a una direccion, 1 a 8
+C 0xb83b guarda el mando, ya traducido: direccion y disparos
+C 0xb843 apunta la torreta a la direccion A
+C 0xb84b 1: la torreta va suelta
+C 0xb851 los cuadros que le quedan al movimiento del coche
+C 0xb85a el mando, ya traducido: direccion y disparos
+C 0xb86d por donde va el recorrido, en puntos
+C 0xb870 la velocidad del coche: 1 a 8
+C 0xb877 guarda por donde va el recorrido, en puntos
+C 0xb87a el mando, ya traducido: direccion y disparos
+C 0xb881 el disparo 1 de la vuelta anterior
+C 0xb88f guarda el disparo 1 de la vuelta anterior
+C 0xb892 el mando, ya traducido: direccion y disparos
+C 0xb899 el disparo 2 de la vuelta anterior
+C 0xb8a2 1: la torreta va suelta
+C 0xb8b7 guarda el disparo 2 de la vuelta anterior
+C 0xb8dc la torreta, a la izquierda
+C 0xb8df la torreta, arriba
+C 0xb8e1 la torreta, a la derecha
+C 0xb8e4 la torreta, arriba
+C 0xb8e6 la torreta, a la izquierda
+C 0xb8e9 la torreta, abajo
+C 0xb8eb la torreta, a la derecha
+C 0xb8ee la torreta, abajo
+C 0xb8f0 si la torreta esta a menos de 8 puntos de su asiento, se vuelve a acoplar
+C 0xb8f4 cambia la altura, entre 6 y 60
+C 0xb8f7 cambia la altura, entre 6 y 60
+C 0xb8fa cambia la x, entre 20 y 200
+C 0xb8fd cambia la x, entre 20 y 200
+C 0xb8ff mira si se posa, y da el paso
+C 0xb902 la altura de la torreta
+C 0xb90a E + A, sin salir de C a B
+C 0xb90e guarda la altura de la torreta
+C 0xb912 mira si se posa, y da el paso
+C 0xb915 la x de la torreta
+C 0xb91f DE + A, sin salir de HL a BC
+C 0xb922 guarda la x de la torreta
+C 0xb928 si la torreta esta a menos de 8 puntos de su asiento, se vuelve a acoplar
+C 0xb934 la x del asiento de la torreta
+C 0xb938 la altura del asiento de la torreta
+C 0xb93c la x del coche
+C 0xb940 la altura del coche
+C 0xb944 la x de la torreta
+C 0xb954 la altura de la torreta
+C 0xb96a pone el guion A al coche
+C 0xb96f la ficha de la carroceria
+C 0xb973 pone el guion A a la ficha IX
+C 0xb978 pone el guion A a la torreta
+C 0xb97d pide el efecto A
+C 0xb981 la figura de la torreta: la direccion en que apunta
+C 0xb988 su x, byte bajo
+C 0xb98b su x, byte bajo
+C 0xb990 su x, byte alto
+C 0xb993 su x, byte alto
+C 0xb999 su altura
+C 0xb99c su altura
+C 0xb9a9 guarda 1: la torreta va suelta
+C 0xb9ae pide el efecto A
+C 0xb9b4 guarda lo que cambia la velocidad del coche: +1 o -4
+C 0xb9b9 la velocidad del coche: 1 a 8
+C 0xb9c7 guarda lo que cambia la velocidad del coche: +1 o -4
+C 0xb9cc la velocidad del coche: 1 a 8
+C 0xb9d1 el coche se adelanta o se retrasa en la pantalla
+C 0xb9d6 guarda la velocidad del coche: 1 a 8
+C 0xb9d9 la ficha del coche
+C 0xb9de pone el guion A a la ficha IX
+C 0xb9ed lo que cambia la velocidad del coche: +1 o -4
+C 0xb9f0 DE + A, sin salir de HL a BC
+C 0xb9fa la velocidad, de tres maneras
+C 0xb9ff pone el guion A al coche
+C 0xba04 pide el efecto A
+C 0xba0a pone el guion A al coche
+C 0xba0f pide el efecto A
+C 0xba13 la velocidad del coche: 1 a 8
+C 0xba22 HL = HL + A
+C 0xba25 la figura de la torreta: la direccion en que apunta
+C 0xba2b 1: la torreta va suelta
+C 0xba39 guarda la figura de la torreta: la direccion en que apunta
+C 0xba42 DE = E con su signo
+C 0xbabf las granadas
+C 0xbac5 busca una ficha de tiro libre
+C 0xbad1 la x del coche
+C 0xbad4 por donde va el recorrido, en puntos
+C 0xbad9 su x, byte bajo
+C 0xbadc su x, byte alto
+C 0xbadf la altura del coche
+C 0xbae4 su altura
+C 0xbae9 pone el guion A a la ficha IX
+C 0xbaec las granadas
+C 0xbaf0 guarda las granadas
+C 0xbaf5 guarda el sonido que toca al acabar la vuelta
+C 0xbaf9 las balas: 0 a 127
+C 0xbaff busca una ficha de tiro libre
+C 0xbb04 la figura de la torreta: la direccion en que apunta
+C 0xbb13 prepara el tiro con los cuatro datos de HL
+C 0xbb16 las balas: 0 a 127
+C 0xbb1a guarda las balas: 0 a 127
+C 0xbb1f guarda el sonido que toca al acabar la vuelta
+C 0xbb23 la municion de la torreta: 0, balas; 1, bolas que hacen el doble de dano
+C 0xbb2d su figura; 0, hueco libre
+C 0xbb30 la x de la torreta
+C 0xbb36 la altura de la torreta
+C 0xbb3c 1: la torreta va suelta
+C 0xbb47 la altura del coche
+C 0xbb4c su altura
+C 0xbb52 por donde va el recorrido, en puntos
+C 0xbb57 su x, byte bajo
+C 0xbb5a su x, byte alto
+C 0xbb5e pone el guion A a la ficha IX
+C 0xbb62 los tiros: 8 de 7 bytes
+C 0xbb6d su figura; 0, hueco libre
+C 0xbb76 la velocidad del coche: 1 a 8
+C 0xbb7b DE = E con su signo
+C 0xbb7e su x, byte bajo
+C 0xbb81 su x, byte alto
+C 0xbb85 su x, byte bajo
+C 0xbb88 su x, byte alto
+C 0xbb8b por donde va el recorrido, en puntos
+C 0xbb96 su altura
+C 0xbba8 por donde va el recorrido, en puntos
+C 0xbbb6 donde empieza la lista de lo que sale en la zona
+C 0xbbc3 HL = el grupo A
+C 0xbbeb HL = la formacion A
+C 0xbbf1 busca una ficha de cosa libre
+C 0xbc03 su altura
+C 0xbc07 su altura
+C 0xbc0a su x
+C 0xbc11 DE = E con su signo
+C 0xbc15 su x, byte bajo
+C 0xbc18 su x, byte alto
+C 0xbc20 pone el guion A a la ficha IX
+C 0xbc3f las fichas de las cosas: 20 de 14 bytes
+C 0xbc4a su figura; 0, hueco libre
+C 0xbc5a 1: el jugador ha muerto
+C 0xbc60 su primera conducta
+C 0xbc66 su segunda conducta
+C 0xbc6c su x, byte bajo
+C 0xbc6f su x, byte alto
+C 0xbc72 por donde va el recorrido, en puntos
+C 0xbc82 su altura
+C 0xbc9a IX = la clase A
+C 0xbca3 la figura; bit 7, delante
+C 0xbcb4 su figura; 0, hueco libre
+C 0xbcb7 el guion de cuando la destruyen
+C 0xbcba el guion de cuando la destruyen
+C 0xbcbd las dos conductas
+C 0xbcc3 su primera conducta
+C 0xbcd1 su segunda conducta
+C 0xbcd4 el aguante y el dano
+C 0xbcda su aguante, o que premio es
+C 0xbce5 el dano que hace
+C 0xbced las fichas de las cosas: 20 de 14 bytes
+C 0xbcf9 los tiros: 8 de 7 bytes
+C 0xbd0d las fichas de las cosas: 20 de 14 bytes
+C 0xbd15 los tiros: 8 de 7 bytes
+C 0xbd2f HL = HL + A
+C 0xbd70 la ficha del coche
+C 0xbd74 pone el guion A a la ficha IX
+C 0xbd78 la figura de la torreta: la direccion en que apunta
+C 0xbd7c pone el guion A a la ficha IX
+C 0xbd80 la ficha del coche
+C 0xbd84 gasta un cuadro del guion
+C 0xbd89 la altura del coche
+C 0xbda2 su altura
+C 0xbdaa E + A, sin salir de C a B
+C 0xbdad su altura
+C 0xbdb8 guarda la velocidad del coche: 1 a 8
+C 0xbdbb su x, byte bajo
+C 0xbdbe su x, byte alto
+C 0xbdc8 DE + A, sin salir de HL a BC
+C 0xbdcb su x, byte bajo
+C 0xbdce su x, byte alto
+C 0xbdd2 DE = E con su signo
+C 0xbdd5 por donde va el recorrido, en puntos
+C 0xbdd9 guarda por donde va el recorrido, en puntos
+C 0xbddc la ficha de la rueda de detras
+C 0xbde0 un paso del guion de IX
+C 0xbde3 la ficha de la rueda de delante
+C 0xbde7 un paso del guion de IX
+C 0xbdea la ficha de la carroceria
+C 0xbdee un paso del guion de IX
+C 0xbdf1 la ficha del asiento de la torreta
+C 0xbdf5 un paso del guion de IX
+C 0xbdf8 la figura de la torreta: la direccion en que apunta
+C 0xbdfc 1: la torreta va suelta
+C 0xbe02 un paso del guion de IX
+C 0xbe08 gasta un cuadro del guion
+C 0xbe14 su figura; 0, hueco libre
+C 0xbe2c tres bytes
+C 0xbe33 tres bytes
+C 0xbe3a tres bytes
+C 0xbe41 tres bytes
+C 0xbe44 1: la torreta va suelta
+C 0xbe4d la figura de la torreta: la direccion en que apunta
+C 0xbe51 tres bytes
+C 0xbe61 pone el guion A a la ficha IX
+C 0xbe67 su figura; 0, hueco libre
+C 0xbe6c su x, byte bajo
+C 0xbe6f su x, byte alto
+C 0xbe75 su altura
+C 0xbe79 gasta un cuadro del guion
+C 0xbe86 su figura; 0, hueco libre
+C 0xbe8b su x, byte bajo
+C 0xbe8e su x, byte alto
+C 0xbe92 DE = E con su signo
+C 0xbe96 su x, byte bajo
+C 0xbe99 su x, byte alto
+C 0xbe9d su altura
+C 0xbea1 su altura
+C 0xbebc su guion, byte bajo
+C 0xbebf su guion, byte alto
+C 0xbec9 los cuadros que le quedan a este paso
+C 0xbecc su figura; 0, hueco libre
+C 0xbed9 los cuadros que le quedan a este paso
+C 0xbee4 su guion, byte bajo
+C 0xbee7 su guion, byte alto
+C 0xbeee lo que avanza
+C 0xbef1 lo que sube
+C 0xbef4 los cuadros que dura el paso
+C 0xbf02 los cuadros que le quedan a este paso
+C 0xbf14 su altura
+C 0xbf2d lee el paso de HL
+C 0xbf36 los tiros: 8 de 7 bytes
+C 0xbf3a por donde va el recorrido, en puntos
+C 0xbf45 su figura; 0, hueco libre
+C 0xbf4b pinta la figura de IX con la x DE y la altura L por delante
+C 0xbf60 las fichas de las cosas: 20 de 14 bytes
+C 0xbf64 por donde va el recorrido, en puntos
+C 0xbf6f su figura; 0, hueco libre
+C 0xbf7b pinta la figura de IX con la x DE y la altura L por delante
+C 0xbf88 la x del coche
+C 0xbf8e la altura del coche
+C 0xbf92 1: la torreta va suelta
+C 0xbf9c pinta la figura de IX con la x DE y la altura L por delante
+C 0xbfa3 pinta la figura de IX con la x DE y la altura L por delante
+C 0xbfaa pinta la figura de IX con la x DE y la altura L por delante
+C 0xbfb1 pinta la figura de IX con la x DE y la altura L por delante
+C 0xbfb4 1: la torreta va suelta
+C 0xbfbe pinta la figura de IX en su sitio
+C 0xbfc6 su x, byte bajo
+C 0xbfc9 su x, byte alto
+C 0xbfce su altura
+C 0xbfd3 su figura; 0, hueco libre
+C 0xbfd6 pinta la figura A en la x DE y la altura L
+C 0xbfe0 su figura; 0, hueco libre
+C 0xbfe3 su x, byte bajo
+C 0xbfe6 su x, byte alto
+C 0xbfe9 su altura
+C 0xbfec pinta la figura A en la x DE y la altura L
+C 0xc000 pinta una figura con su mascara
+C 0xc024 lee los cuatro bytes de la entrada A, que se cuentan desde la 1
+C 0xc033 lee los cuatro bytes de la entrada A, que se cuentan desde la 1
+C 0xc088 IX = el registro A de una tabla que empieza por lo que mide cada uno
+C 0xc08e IX = el registro A de una tabla que empieza por lo que mide cada uno
+C 0xc090 los tiros: 8 de 7 bytes
+C 0xc094 IX = el registro A de una tabla que empieza por lo que mide cada uno
+C 0xc09a IX = el registro A de una tabla que empieza por lo que mide cada uno
+C 0xc0a0 IX = el registro A de una tabla que empieza por lo que mide cada uno
+C 0xc0bf los tiros: 8 de 7 bytes
+C 0xc0c4 guarda la figura del ultimo tiro que ha dado
+C 0xc0cc su figura; 0, hueco libre
+C 0xc0dd prepara la caja del otro
+C 0xc0e5 su figura; 0, hueco libre
+C 0xc0ed la figura del ultimo tiro que ha dado
+C 0xc0fd guarda la figura del ultimo tiro que ha dado
+C 0xc102 pone el guion A a la ficha IX
+C 0xc112 la figura del ultimo tiro que ha dado
+C 0xc12b 1: la torreta va suelta
+C 0xc137 la ficha de la rueda de detras
+C 0xc13e la ficha de la rueda de delante
+C 0xc145 la ficha de la carroceria
+C 0xc14c la figura de la torreta: la direccion en que apunta
+C 0xc150 su figura
+C 0xc153 la caja de choque de la figura A
+C 0xc158 1: la torreta va suelta
+C 0xc162 su figura
+C 0xc165 la caja de choque de la figura A
+C 0xc168 la x del coche
+C 0xc16e la altura del coche
+C 0xc178 por donde va el recorrido, en puntos
+C 0xc17d prepara la caja del otro
+C 0xc18c la altura de arriba del primero
+C 0xc18f la altura de abajo del segundo
+C 0xc194 la altura de arriba del segundo
+C 0xc197 la altura de abajo del primero
+C 0xc19c la derecha del primero
+C 0xc19f la izquierda del segundo
+C 0xc1a2 y byte alto
+C 0xc1a5 y byte alto
+C 0xc1aa la derecha del segundo
+C 0xc1ad la izquierda del primero
+C 0xc1b0 y byte alto
+C 0xc1b3 y byte alto
+C 0xc1c2 las cuatro orillas
+C 0xc1ca las cuatro orillas
+C 0xc1d0 la altura de abajo
+C 0xc1d4 la altura de arriba
+C 0xc1d7 su x, byte bajo
+C 0xc1da su x, byte alto
+C 0xc1de la izquierda
+C 0xc1e1 y byte alto
+C 0xc1e7 la derecha
+C 0xc1ea y byte alto
+C 0xc251 prepara la caja de la cosa IX
+C 0xc259 la rueda de delante toca la caja?
+C 0xc25e le quita al jugador el dano de la cosa
+C 0xc263 pone el guion A al coche
+C 0xc267 prepara la caja de la cosa IX
+C 0xc26a la torreta toca la caja?
+C 0xc26f la cuenta y le pone el guion de explotar
+C 0xc274 guarda el sonido que toca al acabar la vuelta
+C 0xc277 su aguante, o que premio es
+C 0xc27e la torreta dispara bolas
+C 0xc287 la torreta vuelve a las balas
+C 0xc292 suma A a las granadas, hasta 127
+C 0xc29d suma A a la energia, hasta 255
+C 0xc2a9 suma DE a los puntos, que no pasan de 65
+C 0xc2b2 una vida mas, hasta 9
+C 0xc2b8 pone el aviso HL, si no hay otro
+C 0xc2bc 1: la torreta va suelta
+C 0xc2c2 prepara la caja de la cosa IX
+C 0xc2c5 mira si el coche toca la caja preparada, pieza a pieza
+C 0xc2ca la cuenta y le pone el guion de explotar
+C 0xc2cf guarda el sonido que toca al acabar la vuelta
+C 0xc2d2 su aguante, o que premio es
+C 0xc2db suma A al combustible, hasta 63
+C 0xc2e6 suma A al combustible, hasta 63
+C 0xc2f1 suma A a las balas, hasta 127
+C 0xc2f5 enciende la flecha del lado por donde viene, si aun no se ve
+C 0xc2f8 prepara la caja de la cosa IX
+C 0xc2fb mira si algun tiro toca la caja preparada
+C 0xc2fe la figura del ultimo tiro que ha dado
+C 0xc311 un punto menos de aguante
+C 0xc316 mira si el coche toca la caja preparada, pieza a pieza
+C 0xc31b le quita al jugador el dano de la cosa
+C 0xc31e su figura; 0, hueco libre
+C 0xc32c por donde va el recorrido, en puntos
+C 0xc32f la x del coche
+C 0xc337 su x, byte bajo
+C 0xc33a su x, byte alto
+C 0xc33d si toca a la torreta suelta, la manda dando vueltas
+C 0xc341 enciende la flecha del lado por donde viene, si aun no se ve
+C 0xc344 prepara la caja de la cosa IX
+C 0xc347 si le dan, le quita aguante
+C 0xc34c mira si el coche toca la caja preparada, pieza a pieza
+C 0xc351 le quita al jugador el dano de la cosa
+C 0xc359 destruye todas las que salieron con ella
+C 0xc35f prepara la caja de la cosa IX
+C 0xc362 si le dan, le quita aguante
+C 0xc367 la rueda de delante toca la caja?
+C 0xc36c le quita al jugador el dano de la cosa
+C 0xc371 pone el guion A a la ficha IX
+C 0xc374 la velocidad, de tres maneras
+C 0xc379 pone el guion A al coche
+C 0xc37e guarda el sonido que toca al acabar la vuelta
+C 0xc381 si toca a la torreta suelta, la manda dando vueltas
+C 0xc385 prepara la caja de la cosa IX
+C 0xc388 mira si algun tiro toca la caja preparada
+C 0xc392 un punto menos de aguante
+C 0xc39a prepara la caja de la cosa IX
+C 0xc3a0 mira si el coche toca la caja preparada, pieza a pieza
+C 0xc3a5 le quita al jugador el dano de la cosa
+C 0xc3a8 la velocidad, de tres maneras
+C 0xc3ad pone el guion A al coche
+C 0xc3b2 guarda el sonido que toca al acabar la vuelta
+C 0xc3b5 si toca a la torreta suelta, la manda dando vueltas
+C 0xc3b9 enciende la flecha del lado por donde viene, si aun no se ve
+C 0xc3bc prepara la caja de la cosa IX
+C 0xc3bf si le dan, le quita aguante
+C 0xc3c4 mira si el coche toca la caja preparada, pieza a pieza
+C 0xc3c9 le quita al jugador el dano de la cosa
+C 0xc3cf si toca a la torreta suelta, la manda dando vueltas
+C 0xc3d3 su x, byte bajo
+C 0xc3d6 su x, byte alto
+C 0xc3d9 por donde va el recorrido, en puntos
+C 0xc3ed enciende la de la izquierda
+C 0xc3f1 la cuenta y le pone el guion de explotar
+C 0xc3f7 crea la formacion A donde esta la cosa IX
+C 0xc3fd crea la formacion A donde esta la cosa IX
+C 0xc403 crea la formacion A donde esta la cosa IX
+C 0xc407 0x12
+C 0xc40a 0x13
+C 0xc40d 0x14
+C 0xc413 crea la formacion A donde esta la cosa IX
+C 0xc419 crea la formacion A donde esta la cosa IX
+C 0xc41f crea la formacion A donde esta la cosa IX
+C 0xc423 su x, byte bajo
+C 0xc426 su x, byte alto
+C 0xc429 su altura
+C 0xc433 pide el efecto A
+C 0xc437 con acarreo, la cosa IX esta en los 15 primeros puntos de la ventana
+C 0xc43f la zona: 0 o 1
+C 0xc446 guarda el punto del recorrido donde se empieza
+C 0xc449 donde estan el fondo y la lista de la zona
+C 0xc44c vacia las fichas y coloca el coche en el punto de salida
+C 0xc44f FASE, ZONA y VIDAS, y espera una tecla
+C 0xc453 con acarreo, la cosa IX esta en los 15 primeros puntos de la ventana
+C 0xc458 la cuenta y le pone el guion de explotar
+C 0xc45e guarda el punto del recorrido donde se empieza
+C 0xc462 con acarreo, la cosa IX esta en los 15 primeros puntos de la ventana
+C 0xc467 la cuenta y le pone el guion de explotar
+C 0xc46d la fase: 0, 1 o 2
+C 0xc471 la zona: 0 o 1
+C 0xc479 guarda el punto del recorrido donde se empieza
+C 0xc47c donde estan el fondo y la lista de la zona
+C 0xc47f 1: la interrupcion atiende los avisos y las luces
+C 0xc487 la fase: 0, 1 o 2
+C 0xc491 FASE, ZONA y VIDAS, y espera una tecla
+C 0xc495 la ventana en negro y el lienzo vacio
+C 0xc49a HL = el aviso A
+C 0xc49d escribe los textos de HL hasta un 0
+C 0xc4a0 lleva el lienzo a la ventana
+C 0xc4a5 espera A cuadros
+C 0xc4ae su x, byte bajo
+C 0xc4b1 su x, byte alto
+C 0xc4b4 por donde va el recorrido, en puntos
+C 0xc4c3 su figura; 0, hueco libre
+C 0xc4c9 prepara la caja del que mira
+C 0xc4cd el dano que hace
+C 0xc4d4 guarda la energia: 0 a 255
+C 0xc4da guarda la energia: 0 a 255
+C 0xc4de mira si algun tiro toca la caja preparada
+C 0xc4e3 la figura del ultimo tiro que ha dado
+C 0xc4f3 la torreta toca la caja?
+C 0xc4f8 1: la torreta va suelta
+C 0xc4ff su x, byte bajo
+C 0xc502 su x, byte alto
+C 0xc505 por donde va el recorrido, en puntos
+C 0xc515 pone el guion A a la torreta
+C 0xc51a guarda 1: la torreta va suelta
+C 0xc524 las fichas de las cosas: 20 de 14 bytes
+C 0xc52b su figura; 0, hueco libre
+C 0xc531 la formacion con que salio
+C 0xc537 la cuenta y le pone el guion de explotar
+C 0xc545 la formacion con que salio
+C 0xc554 su figura; 0, hueco libre
+C 0xc55a la formacion con que salio
+C 0xc563 su aguante, o que premio es
+C 0xc56a su aguante, o que premio es
+C 0xc570 la cuenta y le pone el guion de explotar
+C 0xc578 el guion de cuando la destruyen
+C 0xc582 su segunda conducta
+C 0xc588 guarda el sonido que toca al acabar la vuelta
+C 0xc58b su figura; 0, hueco libre
+C 0xc591 el guion de cuando la destruyen
+C 0xc594 pone el guion A a la ficha IX
+C 0xc5a0 el combustible: 0 a 63
+C 0xc5a7 la energia: 0 a 255
+C 0xc5ae las balas: 0 a 127
+C 0xc5b5 las granadas
+C 0xc5c3 los puntos, de diez en diez
+C 0xc5cf los puntos, de diez en diez
+C 0xc5d3 guarda los puntos, de diez en diez
+C 0xc5da guarda los puntos que cuentan para la vida extra
+C 0xc5e6 guarda los puntos que cuentan para la vida extra
+C 0xc5e9 las vidas
+C 0xc5f1 guarda las vidas
+C 0xc5f7 la ventana en negro y el lienzo vacio
+C 0xc5fa escribe FASE y su numero
+C 0xc5fd escribe COMPLETA
+C 0xc602 la ventana en negro y el lienzo vacio
+C 0xc605 escribe FASE y su numero
+C 0xc608 escribe ZONA y su numero
+C 0xc60e escribe los textos de HL hasta un 0
+C 0xc611 las vidas
+C 0xc616 guarda la cifra que se escribe detras de VIDAS, FASE y ZONA
+C 0xc619 escribe los textos de HL hasta un 0
+C 0xc61c lleva el lienzo a la ventana
+C 0xc621 pide el efecto A
+C 0xc624 espera 50 cuadros
+C 0xc627 espera una tecla
+C 0xc62a los colores de la ventana
+C 0xc631 escribe los textos de HL hasta un 0
+C 0xc634 la fase: 0, 1 o 2
+C 0xc639 la cifra que se escribe detras de VIDAS, FASE y ZONA
+C 0xc63d escribe los textos de HL hasta un 0
+C 0xc644 escribe los textos de HL hasta un 0
+C 0xc647 la zona: 0 o 1
+C 0xc64c la cifra que se escribe detras de VIDAS, FASE y ZONA
+C 0xc650 escribe los textos de HL hasta un 0
+C 0xc657 escribe los textos de HL hasta un 0
+C 0xc65c HL = de que tipo es la figura A
+C 0xc660 lo destruido de cada tipo
+C 0xc66c de que tipo es cada figura
+C 0xc66f HL = HL + A
+C 0xc67f guarda el salto de la interrupcion
+C 0xc685 guarda la direccion de la interrupcion
+C 0xc699 los cuadros: lo sube la interrupcion
+C 0xc69d guarda los cuadros: lo sube la interrupcion
+C 0xc6a0 lo que toca cada interrupcion
+C 0xc6a3 1: la interrupcion atiende los avisos y las luces
+C 0xc6c4 guarda por donde va el aviso
+C 0xc6c9 guarda lo que le queda encendida a la luz de la izquierda
+C 0xc6cc guarda lo que le queda encendida a la luz de la derecha
+C 0xc6d0 lo que le queda encendida a la luz de la derecha
+C 0xc6d8 guarda lo que le queda encendida a la luz de la derecha
+C 0xc6dc lo que le queda encendida a la luz de la izquierda
+C 0xc6e4 guarda lo que le queda encendida a la luz de la izquierda
+C 0xc6e8 1: hay un aviso pasando
+C 0xc6f0 guarda 1: hay un aviso pasando
+C 0xc6f6 guarda los cuadros que faltan para seguir con el aviso
+C 0xc6fa guarda por donde va el aviso
+C 0xc700 guarda los cuadros que faltan para seguir con el aviso
+C 0xc705 lo que le queda encendida a la luz de la derecha
+C 0xc70c guarda lo que le queda encendida a la luz de la derecha
+C 0xc712 cada ocho cuadros, rojo o blanco
+C 0xc715 lo que le queda encendida a la luz de la izquierda
+C 0xc71c guarda lo que le queda encendida a la luz de la izquierda
+C 0xc722 cada ocho cuadros, rojo o blanco
+C 0xc736 B casillas de color A desde HL, contando como en el Spectrum
+C 0xc73a 1: hay un aviso pasando
+C 0xc740 por donde va el aviso
+C 0xc747 saca el aviso con diez espacios
+C 0xc74b guarda 1: hay un aviso pasando
+C 0xc750 los cuadros que faltan para seguir con el aviso
+C 0xc759 guarda los cuadros que faltan para seguir con el aviso
+C 0xc778 guarda los cuadros que faltan para seguir con el aviso
+C 0xc789 saca el aviso con diez espacios
+C 0xc78e corre el rotulo una casilla a la izquierda y pone la letra A
+C 0xc794 guarda los cuadros que faltan para seguir con el aviso
+C 0xc798 guarda por donde va el aviso
+C 0xc7a2 corre el rotulo una casilla a la izquierda y pone la letra A
+C 0xc7dd prepara la VRAM para leer en HL
+C 0xc7e0 lee de la VRAM
+C 0xc7e7 prepara la VRAM para escribir en HL
+C 0xc7f1 prepara la VRAM para escribir en HL
+C 0xc7f9 a la VRAM
+C 0xc7fc DE, una linea mas abajo en la VRAM
+C 0xc812 la municion de la torreta: 0, balas; 1, bolas que hacen el doble de dano
+C 0xc828 prepara la VRAM para escribir en DE
+C 0xc82c a la VRAM
+C 0xc843 las balas: 0 a 127
+C 0xc84b pinta un deposito con el nivel A / 4
+C 0xc84d el combustible: 0 a 63
+C 0xc853 pinta un deposito con el nivel A / 4
+C 0xc86b copia B lineas de C casillas a la VRAM
+C 0xc875 prepara la VRAM para escribir en HL
+C 0xc879 a la VRAM
+C 0xc87c HL, una linea mas abajo en la VRAM
+C 0xc898 pone el color A en la ventana, 11 filas de 30
+C 0xc8a3 B casillas de color A desde HL, contando como en el Spectrum
+C 0xc8ba los puntos que se corre la figura, y 8 si lleva mascara
+C 0xc8ee los puntos que se corre la figura, y 8 si lleva mascara
+C 0xc8f6 guarda bytes de una columna de la figura
+C 0xc933 bytes de una columna de la figura
+C 0xc94e los puntos que se corre la figura, y 8 si lleva mascara
+C 0xc95e guarda la rutina que la pinta
+C 0xc965 guarda la pila, mientras se usa para copiar
+C 0xc96c la rutina que la pinta
+C 0xc977 bytes de una columna de la figura
+C 0xc98d una columna del dibujo
+C 0xc9df un byte en esta columna y lo que se sale, en la siguiente
+C 0xc9fd un byte en esta columna y lo que se sale, en la siguiente
+C 0xca22 un byte en esta columna y lo que se sale, en la siguiente
+C 0xca38 un byte en esta columna y lo que se sale, en la siguiente
+C 0xca56 un byte en esta columna y lo que se sale, en la siguiente
+C 0xca7b un byte en esta columna y lo que se sale, en la siguiente
+C 0xcaa6 un byte en esta columna y lo que se sale, en la siguiente
+C 0xcaed una fila de casillas
+C 0xcaf7 prepara la VRAM para escribir en DE
+C 0xcb0a a la VRAM
+C 0xcb17 prepara la VRAM para escribir en DE
+C 0xcb25 la direccion de la VRAM
+C 0xcb2a prepara la VRAM para leer en DE
+C 0xcb36 la direccion de la VRAM
+C 0xcb90 pasa un color del Spectrum al MSX
+C 0xcb94 prepara la VRAM para escribir en HL
+C 0xcb97 a la VRAM
+C 0xcbac llena 88 bytes con DE, usando la pila
+C 0xcbb8 llena 88 bytes con DE, usando la pila
+C 0xcbc0 guarda la pila, mientras se usa para copiar
+C 0xcdb3 HL = el dibujo de la letra A
+C 0xcdb6 DE = el sitio del lienzo de la fila y la columna del cursor
+C 0xcdd5 la fila donde se escribe (0 a 10); en 0xA90D, la columna
+C 0xce00 la tecla del disparo 2
+C 0xce3f mira la tecla A
+C 0xce48 guarda 1: la interrupcion atiende los avisos y las luces
+C 0xce4d mira la tecla A
+C 0xce59 guarda 1: la interrupcion atiende los avisos y las luces
+C 0xce78 la fila del teclado
+C 0xce7a sus teclas: 0, pulsada
+C 0xce82 el registro del PSG
+C 0xce84 lo que tiene
+C 0xce8a su valor
+C 0xce8e el registro del PSG
+C 0xce90 lo que tiene
+C 0xce96 por donde va el recorrido, en puntos
+C 0xcebb donde empieza el fondo de la zona
+C 0xced7 pinta el bloque HL con la x DE por delante
+C 0xceda la entrada de la tabla que corre el fondo
+C 0xcef3 el lienzo, un punto a la izquierda
+C 0xcef8 el lienzo, cuatro puntos a la izquierda
+C 0xcefd el lienzo, cuatro puntos a la izquierda
+C 0xcf00 el lienzo, un punto a la izquierda
+C 0xcf04 el lienzo, un punto a la derecha
+C 0xcf07 el lienzo, un punto a la derecha
+C 0xcf0c HL = la distancia del bloque A del fondo
+C 0xcf40 pinta el dibujo A del fondo, si se ve
+C 0xcf49 lo mismo para el dibujo A del fondo
+C 0xcf5d pinta un dibujo del fondo
+C 0xe94a ensena el menu
+C 0xe94d espera una tecla
+C 0xe960 pide las seis teclas
+C 0xe969 mira la tecla A
+C 0xe975 la ventana en negro y el lienzo vacio
+C 0xe97b escribe los textos de HL y ensena el lienzo
+C 0xe97f quita las seis teclas
+C 0xe982 la ventana en negro y el lienzo vacio
+C 0xe985 espera 50 cuadros
+C 0xe98f pide la tecla de la accion HL
+C 0xe995 pide la tecla de la accion HL
+C 0xe99b pide la tecla de la accion HL
+C 0xe9a1 pide la tecla de la accion HL
+C 0xe9a7 pide la tecla de la accion HL
+C 0xe9b4 la ventana en negro y el lienzo vacio
+C 0xe9ba escribe los textos de HL y ensena el lienzo
+C 0xe9c0 escribe los textos de HL y ensena el lienzo
+C 0xe9c5 espera una tecla
+C 0xe9ca con Z, esa tecla ya esta puesta
+C 0xe9d6 pide el efecto A
+C 0xe9e5 la tecla del disparo 2
+C 0xea8b el sonido que toca al acabar la vuelta
+C 0xea93 pide el efecto A
+C 0xea99 su valor
+C 0xeaa4 los cuadros: lo sube la interrupcion
+L 0xac1c avanza_cursor_1
+L 0xac3e barra_casilla_1
+L 0xac42 barra_casilla_2
+L 0xac4a barra_casilla_3
+L 0xac4c barra_casilla_4
+L 0xac51 barra_casilla_5
+L 0xac64 pinta_casilla_1
+L 0xad59 una_cifra_1
+L 0xad60 una_cifra_2
+L 0xb1d8 hoja_lista_1
+L 0xb553 efectos_vivos_1
+L 0xb72f muere_1
+L 0xb753 gasta_1
+L 0xb814 lista_uno_1
+L 0xb81a olvida_destruidos_1
+L 0xb825 pon_bolas_1
+L 0xb838 manda_1
+L 0xb933 paso_vuelo_1
+L 0xb980 posa_1
+L 0xbabe suma8_alto_1
+L 0xbaf8 tira_granada_1
+L 0xbb22 dispara_1
+L 0xbbe5 saca_sitio_1
+L 0xbc38 pon_cosa_1
+L 0xbc39 pon_cosa_2
+L 0xbc5a mueve_cosa_1
+L 0xbc66 mueve_cosa_2
+L 0xbcb2 pon_clase_1
+L 0xbd0a busca_ficha_1
+L 0xbd39 traduce_mando_1
+L 0xbd3f traduce_mando_2
+L 0xbd40 traduce_mando_3
+L 0xbd65 con_signo_1
+L 0xbe21 torreta_suelta_mueve_1
+L 0xbe54 pon_postura_1
+L 0xbeae paso_sitio_1
+L 0xbed6 lee_paso_1
+L 0xbf45 pinta_tiros_1
+L 0xbf4e pinta_tiros_2
+L 0xbf7e pinta_cosa_1
+L 0xbf9f pinta_coche_1
+L 0xbfc1 pinta_coche_2
+L 0xc009 pinta_figura_1
+L 0xc042 lee_medidas_1
+L 0xc0b9 en_registros_suma_1
+L 0xc0da tiro_mira_1
+L 0xc119 tiro_sigue_1
+L 0xc134 toca_coche_1
+L 0xc266 bache_delante_1
+L 0xc2bb premio_6_1
+L 0xc2f4 deposito_3_1
+L 0xc340 moto_torreta_1
+L 0xc35e formacion_adios_1
+L 0xc381 es_obstaculo_1
+L 0xc384 es_obstaculo_2
+L 0xc3b5 muro_choca_1
+L 0xc3cf es_mina_1
+L 0xc3d2 es_mina_2
+L 0xc3f0 flecha_izquierda_1
+L 0xc452 fin_zona_1
+L 0xc461 fija_salida_1
+L 0xc494 fin_fase_1
+L 0xc4c2 ha_llegado_1
+L 0xc4dd quita_energia_1
+L 0xc4ef le_dan_1
+L 0xc4f2 le_dan_2
+L 0xc515 golpea_torreta_1
+L 0xc51e golpea_torreta_2
+L 0xc52a quita_formacion_1
+L 0xc53a quita_formacion_2
+L 0xc551 ultimo_formacion_1
+L 0xc560 ultimo_formacion_2
+L 0xc562 ultimo_formacion_3
+L 0xc574 quita_aguante_1
+L 0xc59d destruye_1
+L 0xc5c0 suma_hasta_1
+L 0xc5c1 suma_hasta_2
+L 0xc66a cuenta_destruido_1
+L 0xc6af interrupcion_1
+L 0xc6b6 interrupcion_2
+L 0xc6db flecha_derecha_1
+L 0xc6e7 flecha_izq_1
+L 0xc704 pon_aviso_1
+L 0xc715 parpadean_flechas_1
+L 0xc725 parpadean_flechas_2
+L 0xc734 parpadea_1
+L 0xc739 parpadea_2
+L 0xc7a2 limpia_aviso_1
+L 0xc7ba entra_letra_1
+L 0xc7bc entra_letra_2
+L 0xc875 a_casilla_1
+L 0xc8a1 ventana_colores_1
+L 0xc8db pinta_alto_1
+L 0xc911 pinta_por_arriba_1
+L 0xcbfd corre_derecha_1_1
+L 0xcc6b corre_izquierda_1_1
+L 0xccd9 corre_izquierda_4_1
+L 0xcd47 corre_derecha_4_1
+L 0xcddf busca_sitio_1
+L 0xce13 lee_tecla_1
+L 0xce46 mira_esc_1
+L 0xce4b pausa_1
+L 0xce6f tecla_1
+L 0xcf60 pieza_pinta_1
+L 0xe967 espera_tecla_1
+L 0xe9df olvida_teclas_1
+L 0xe9ea tecla_repetida_1
+L 0xeaa9 espera_cuadros_1

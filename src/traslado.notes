@@ -1,0 +1,34 @@
+# Generado por tools/anota.py a partir de src/*.mano. No se edita.
+B 0xdac0 ===== LLEVA EL JUEGO A SU SITIO =====
+B 0xdac0 Se carga sin arrancar. buggy0 y buggy1, los dos ficheros grandes, no llevan programa que los mueva: su arranque apunta aqui. El juego ocupa lo
+B 0xdac0 que el BASIC necesita para leer la cinta, asi que los dos trozos pasan primero a la RAM que hay debajo de las ROM (0x0000-0x8BC1) y, con todo
+B 0xdac0 leido, 26 bytes que se van a 0xF975 los suben a 0x5EEC-0xEAAC.
+L 0xdac0 trozo_1 El arranque de buggy0
+L 0xdad2 trozo_2 El arranque de buggy1
+B 0xdaee ----- lo que se ejecuta en 0xF975 -----
+L 0xdaee sube Los dos trozos a su sitio; primero el segundo, que es el de mas arriba
+L 0xdb07 ranuras_basic Vuelve a las ranuras del BASIC
+L 0xdb0e toda_ram Pone RAM en las cuatro paginas
+D 0xdb1b 0xdb1c sobra_un_byte Un byte detras del ret
+C 0xdac3 donde carga
+C 0xdac6 a la RAM de debajo de la BIOS
+C 0xdac9 0x4A1A bytes: el ultimo, un 0xE1, no va
+C 0xdace las ranuras del BASIC, para que siga con la cinta
+C 0xdadb 0x41A7 bytes: el ultimo, un 0x12, no va
+C 0xdae0 lo que sigue
+C 0xdae3 fuera de donde va a escribir
+C 0xdae6 26 bytes
+C 0xdaeb y continua alli
+C 0xdaf1 0xA906-0xEAAC
+C 0xdafc 0x5EEC-0xA905
+C 0xdb04 al juego
+C 0xdb07 las del BASIC
+C 0xdb0f las subranuras
+C 0xdb15 las ranuras
+C 0xdac0 pone RAM en las cuatro paginas
+C 0xdacc copia 18970 bytes
+C 0xdad2 pone RAM en las cuatro paginas
+C 0xdade copia 16807 bytes
+C 0xdae9 copia 26 bytes
+C 0xdaf7 copia 16807 bytes
+C 0xdb02 copia 18970 bytes

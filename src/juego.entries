@@ -1,0 +1,56 @@
+0xA906  # traslado.asm: el arranque
+0xC68A  # la interrupcion: 0xC673 pone un jp aqui en 0x0038
+0xB8DB  # tabla de mandos 0xB8BB +6, tabla de mandos 0xB8BB +10, tabla de mandos 0xB8BB +12 y otras
+0xB8DC  # tabla de mandos 0xB8BB +22
+0xB8E1  # tabla de mandos 0xB8BB +18
+0xB8E6  # tabla de mandos 0xB8BB +26
+0xB8EB  # tabla de mandos 0xB8BB +30
+0xB8F0  # tabla de mandos 0xB8BB +20
+0xB8F6  # tabla de mandos 0xB8BB +28
+0xB8F9  # tabla de mandos 0xB8BB +16
+0xB8FC  # tabla de mandos 0xB8BB +24
+0xB9B2  # tabla de mandos 0xB8BB +0
+0xB9C5  # tabla de mandos 0xB8BB +8
+0xB9FA  # tabla de mandos 0xB8BB +2
+0xBA08  # tabla de mandos 0xB8BB +4
+0xC251  # tabla de conductas 0xC211 +2, tabla de conductas 0xC211 +4
+0xC267  # tabla de conductas 0xC211 +14
+0xC2BC  # tabla de conductas 0xC211 +16
+0xC2F5  # tabla de conductas 0xC211 +18
+0xC341  # tabla de conductas 0xC211 +20
+0xC35F  # tabla de conductas 0xC211 +8
+0xC385  # tabla de conductas 0xC211 +10
+0xC39A  # tabla de conductas 0xC211 +6
+0xC3B9  # tabla de conductas 0xC211 +12
+0xC3F1  # tabla de conductas 0xC211 +34
+0xC3F5  # tabla de conductas 0xC211 +36
+0xC3FB  # tabla de conductas 0xC211 +38
+0xC401  # tabla de conductas 0xC211 +40
+0xC407  # tabla de conductas 0xC211 +42
+0xC411  # tabla de conductas 0xC211 +44
+0xC417  # tabla de conductas 0xC211 +46
+0xC41D  # tabla de conductas 0xC211 +48
+0xC437  # tabla de conductas 0xC211 +50
+0xC453  # tabla de conductas 0xC211 +54
+0xC462  # tabla de conductas 0xC211 +52
+0xC9B5  # tabla de pintores 0xC995 +0, tabla de pintores 0xC995 +2, tabla de pintores 0xC995 +4 y otras
+0xC9C1  # tabla de pintores 0xC995 +16
+0xC9CC  # tabla de pintores 0xC995 +18
+0xC9E2  # tabla de pintores 0xC995 +20
+0xCA00  # tabla de pintores 0xC995 +22
+0xCA25  # tabla de pintores 0xC995 +30
+0xCA3B  # tabla de pintores 0xC995 +28
+0xCA59  # tabla de pintores 0xC995 +26
+0xCA7E  # tabla de pintores 0xC995 +24
+0xCBF7  # tabla de giros del fondo 0xCEE3 +14
+0xCC65  # tabla de giros del fondo 0xCEE3 +2
+0xCCD3  # tabla de giros del fondo 0xCEE3 +8
+0xCEF3  # tabla de giros del fondo 0xCEE3 +4
+0xCEF8  # tabla de giros del fondo 0xCEE3 +6
+0xCEFD  # tabla de giros del fondo 0xCEE3 +10
+0xCF04  # tabla de giros del fondo 0xCEE3 +12
+0xCF0A  # tabla de giros del fondo 0xCEE3 +0
+0xCD41  # gira el fondo cuatro puntos a la derecha; nadie la llama
+0xC090  # senala la tabla de disparos; nadie la llama
+0xB82C  # un ret suelto
+0xEA9C  # lee el PSG; nadie la llama

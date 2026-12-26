@@ -1,0 +1,3 @@
+0xDAC0  # arranque de buggy0
+0xDAD2  # arranque de buggy1
+0xDAEE  # se copia a 0xF975 y sigue alli

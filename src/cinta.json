@@ -1,0 +1,98 @@
+{
+ "version": [
+  1,
+  21
+ ],
+ "blocks": [
+  {
+   "id": 53,
+   "head": "5453582e5249505045522020202020200d0000006d616b655453582076302e3862",
+   "info": "META TSX.RIPPER = makeTSX v0.8b"
+  },
+  {
+   "id": 53,
+   "head": "5453582e4c4f414420202020202020200900000052554e224341533a22",
+   "info": "META TSX.LOAD = RUN\"CAS:\""
+  },
+  {
+   "id": 53,
+   "head": "544f5345432e4e414d452020202020204000000042756767792052616e676572202831393930292849726f6e62797465202d2044696e616d696329286573295b215d5b52554e274341532d275d5b76302e38625d",
+   "info": "META TOSEC.NAME = Buggy Ranger (1990)(Ironbyte - Dinamic)(es)[!][RUN'CAS-'][v0.8b]"
+  },
+  {
+   "id": 50,
+   "head": "3b0009000c42756767792052616e676572010744696e616d6963020849726f6e6279746503043139393004026573050467616d6506012d07012d08012d",
+   "info": "ARCHIVE 0x00=Buggy Ranger | 0x01=Dinamic | 0x02=Ironbyte | 0x03=1990 | 0x04=es | 0x05=game | 0x06=- | 0x07=- | 0x08=-"
+  },
+  {
+   "id": 75,
+   "head": "7504d902ff77b205d9022454",
+   "info": "KCS  pause=1141ms pilot=30719x729T bit0=1458T bit1=729T zpulses=2 opulses=4 lead=1b/0 trail=2b/1 LSb"
+  },
+  {
+   "id": 75,
+   "head": "6b24d902ff1db205d9022454",
+   "info": "KCS  pause=9323ms pilot=7679x729T bit0=1458T bit1=729T zpulses=2 opulses=4 lead=1b/0 trail=2b/1 LSb"
+  },
+  {
+   "id": 75,
+   "head": "7b04d902ff77b205d9022454",
+   "info": "KCS  pause=1147ms pilot=30719x729T bit0=1458T bit1=729T zpulses=2 opulses=4 lead=1b/0 trail=2b/1 LSb"
+  },
+  {
+   "id": 75,
+   "head": "9e1bd902ff1db205d9022454",
+   "info": "KCS  pause=7070ms pilot=7679x729T bit0=1458T bit1=729T zpulses=2 opulses=4 lead=1b/0 trail=2b/1 LSb"
+  },
+  {
+   "id": 75,
+   "head": "7c04d902ff77b205d9022454",
+   "info": "KCS  pause=1148ms pilot=30719x729T bit0=1458T bit1=729T zpulses=2 opulses=4 lead=1b/0 trail=2b/1 LSb"
+  },
+  {
+   "id": 75,
+   "head": "111fd902ff1db205d9022454",
+   "info": "KCS  pause=7953ms pilot=7679x729T bit0=1458T bit1=729T zpulses=2 opulses=4 lead=1b/0 trail=2b/1 LSb"
+  },
+  {
+   "id": 75,
+   "head": "7d04d902ff77b205d9022454",
+   "info": "KCS  pause=1149ms pilot=30719x729T bit0=1458T bit1=729T zpulses=2 opulses=4 lead=1b/0 trail=2b/1 LSb"
+  },
+  {
+   "id": 75,
+   "head": "b72bd902ff1db205d9022454",
+   "info": "KCS  pause=11191ms pilot=7679x729T bit0=1458T bit1=729T zpulses=2 opulses=4 lead=1b/0 trail=2b/1 LSb"
+  },
+  {
+   "id": 75,
+   "head": "7d04d902ff77b205d9022454",
+   "info": "KCS  pause=1149ms pilot=30719x729T bit0=1458T bit1=729T zpulses=2 opulses=4 lead=1b/0 trail=2b/1 LSb"
+  },
+  {
+   "id": 75,
+   "head": "aa22d902ff1db205d9022454",
+   "info": "KCS  pause=8874ms pilot=7679x729T bit0=1458T bit1=729T zpulses=2 opulses=4 lead=1b/0 trail=2b/1 LSb"
+  },
+  {
+   "id": 75,
+   "head": "7e04d902ff77b205d9022454",
+   "info": "KCS  pause=1150ms pilot=30719x729T bit0=1458T bit1=729T zpulses=2 opulses=4 lead=1b/0 trail=2b/1 LSb"
+  },
+  {
+   "id": 75,
+   "head": "5721d902ff1db205d9022454",
+   "info": "KCS  pause=8535ms pilot=7679x729T bit0=1458T bit1=729T zpulses=2 opulses=4 lead=1b/0 trail=2b/1 LSb"
+  },
+  {
+   "id": 75,
+   "head": "7e04d902ff77b205d9022454",
+   "info": "KCS  pause=1150ms pilot=30719x729T bit0=1458T bit1=729T zpulses=2 opulses=4 lead=1b/0 trail=2b/1 LSb"
+  },
+  {
+   "id": 75,
+   "head": "0000d902ff1db205d9022454",
+   "info": "KCS  pause=0ms pilot=7679x729T bit0=1458T bit1=729T zpulses=2 opulses=4 lead=1b/0 trail=2b/1 LSb"
+  }
+ ]
+}
